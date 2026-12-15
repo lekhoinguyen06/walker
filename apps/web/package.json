@@ -10,7 +10,8 @@
     "start": "astro dev",
     "types:check": "astro sync && tsc --noEmit",
     "astro": "astro",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "studio": "bunx @fumadocs-editor/studio"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

@@ -1,0 +1,53 @@
+---
+title: Fundamentals
+description: These are the fundamental concepts that make up the Walker framework.
+---
+
+## Applications
+
+### Server
+
+The Server, also referred to as the Walker Server, is responsible for:
+
+- Handle incoming requests and sending back an Action.
+- Fetch server-side context.
+- Integrate with `vstaffs` services, for instance, connect with `Concierge Search` to walk beyond.
+
+### Client
+
+The Client, also referred to as the Walker Client, is responsible for:
+
+- Send a Map of Items, Flows, and Skills to the server.&#x20;
+- Receive an Action from the Server. The Client then matches and validate the Action to a corresponding Tool to interact with the user application.
+
+### Tower
+
+The Tower, also referred to as the Walker Tower, is responsible for:
+
+- Holding Message queues to centralize walk prompt management.
+
+## Models
+
+### Action
+
+Action, a JSON object, is a command sent from the Server to the Client to interact with the user's application.
+
+### Tool
+
+Tool decides what Action does the Client accepts. Developers have to declare these Tools. Walker provides built-in sets of Tools, which are `none`, `input`, and `click`.&#x20;
+
+### Item
+
+Item represents what Walker can interact with, and what Walker see. Before the walk request, the Client with get all DOM elements where id starts with `walker-`.
+
+### Map
+
+Map, a JSON object, is an array of Items sent from the Client to the Server to describe the current landscape of the user application.
+
+### Message
+
+Message, a queue of Events, is the central source of truth for the events in a Walker Application.
+
+### Event
+
+Event. a JSON object, is an object in the Message. An Event can be an Action, or events pushed from a Flow to inform the state of the walk.
