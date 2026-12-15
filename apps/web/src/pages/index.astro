@@ -1,0 +1,70 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { docsRoute } from "@/lib/shared";
+import F1 from "@/assets/frame-01.svg";
+import F2 from "@/assets/frame-02.svg";
+import F3 from "@/assets/frame-03.svg";
+import F4 from "@/assets/frame-04.svg";
+import F5 from "@/assets/frame-05.svg";
+import ConciergeInline from "@/assets/concierge-inline.svg";
+import { Button } from "@/components/ui/button";
+---
+
+<Layout
+  title="Walker"
+  description="Walk the web, walk the Earth. Let your backend interact with your frontend."
+>
+  <div class="w-full h-screen flex flex-col items-center justify-center bg-white">
+    <div class="flex size-160 flex-wrap gap-8 p-8 bg-black">
+      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
+        <F1 class="h-16" />
+      </div>
+      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
+        <F2 class="h-16" />
+      </div>
+      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
+        <F3 class="h-16" />
+      </div>
+      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
+        <F4 class="h-16" />
+      </div>
+      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
+        <F5 class="h-16" />
+      </div>
+    </div>
+    <div class="fixed bottom-0 flex w-full justify-center items-center">
+      <div class="flex items-center gap-4 overflow-x-scroll scroll-fade scrollbar-none bg-white">
+        <a href={docsRoute}>
+          <Button variant="link" size="lg" className="text-lg text-black">
+            Docs
+          </Button>
+        </a>
+        <a href="/playground/react">
+          <Button variant="link" size="lg" className="text-lg text-black">
+            Playground
+          </Button>
+        </a>
+        <a href="">
+          <Button variant="link" size="lg" className="text-lg text-black">
+            Community
+          </Button>
+        </a>
+        <a href="https://github.com/lekhoinguyen06/walker">
+          <Button variant="link" size="lg" className="text-lg text-black">
+            Github
+          </Button>
+        </a>
+        <a href="https://app.vstaffs.com/" class="flex items-center group">
+          <Button
+            variant="link"
+            size="lg"
+            className="text-lg text-black group-hover:underline"
+          >
+            Try
+          </Button>
+          <ConciergeInline class="h-16! shrink-0!" />
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
