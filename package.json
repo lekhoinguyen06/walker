@@ -9,6 +9,7 @@
     "gen-api": "turbo run gen-api",
     "dev": "turbo run dev",
     "dev:react": "turbo run dev --filter=playground-react...",
+    "dev:web": "turbo run dev --filter=web...",
     "dev:terminal": "turbo run dev --filter=\"./packages/walker-terminal\"...",
     "dev:server": "turbo run dev --filter=playground-server...",
     "dev:landing": "turbo run dev --filter=landing...",

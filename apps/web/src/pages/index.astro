@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { docsRoute } from "@/lib/shared";
+import { docsRoute, gitConfig } from "@/lib/shared";
 import F1 from "@/assets/frame-01.svg";
 import F2 from "@/assets/frame-02.svg";
 import F3 from "@/assets/frame-03.svg";
@@ -35,27 +35,48 @@ import { Button } from "@/components/ui/button";
     <div class="fixed bottom-0 flex w-full justify-center items-center">
       <div class="flex items-center gap-4 overflow-x-scroll scroll-fade scrollbar-none bg-white">
         <a href={docsRoute}>
-          <Button variant="link" size="lg" className="text-lg text-black">
+          <Button
+            client:load
+            variant="link"
+            size="lg"
+            className="text-lg text-black"
+          >
             Docs
           </Button>
         </a>
         <a href="/playground/react">
-          <Button variant="link" size="lg" className="text-lg text-black">
+          <Button
+            client:load
+            variant="link"
+            size="lg"
+            className="text-lg text-black"
+          >
             Playground
           </Button>
         </a>
         <a href="">
-          <Button variant="link" size="lg" className="text-lg text-black">
+          <Button
+            client:load
+            variant="link"
+            size="lg"
+            className="text-lg text-black"
+          >
             Community
           </Button>
         </a>
-        <a href="https://github.com/lekhoinguyen06/walker">
-          <Button variant="link" size="lg" className="text-lg text-black">
+        <a href={`https://github.com/${gitConfig.user}/${gitConfig.repo}`}>
+          <Button
+            client:load
+            variant="link"
+            size="lg"
+            className="text-lg text-black"
+          >
             Github
           </Button>
         </a>
         <a href="https://app.vstaffs.com/" class="flex items-center group">
           <Button
+            client:load
             variant="link"
             size="lg"
             className="text-lg text-black group-hover:underline"

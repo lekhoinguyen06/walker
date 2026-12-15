@@ -1,15 +1,15 @@
 ---
-import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import Layout from '@/layouts/Layout.astro';
-import { Docs } from '@/components/docs';
-import { source } from '@/lib/source';
-import { getPageImageUrl, gitConfig } from '@/lib/shared';
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import { Docs } from "@/components/docs";
+import { source } from "@/lib/source";
+import { getPageImageUrl, gitConfig } from "@/lib/shared";
 
 export const prerender = true;
 
 export const getStaticPaths = (() => {
   return source.getPages().map((page) => ({
-    params: { slug: decodeURI(page.slugs.join('/')) || undefined },
+    params: { slug: decodeURI(page.slugs.join("/")) || undefined },
     props: { page },
   }));
 }) satisfies GetStaticPaths;
