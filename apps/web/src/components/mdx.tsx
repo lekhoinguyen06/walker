@@ -1,14 +1,20 @@
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { DocsBody } from "fumadocs-ui/layouts/docs/page";
 import type { MDXComponents } from "mdx/types";
-import { InputDemo } from "./playground/InputDemo";
-import { playgroundDemos } from "./playground";
+import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
+import { reactDemos } from "./playground/react";
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     ...components,
-    ...playgroundDemos,
+    // HTML `ref` attribute conflicts with `forwardRef`
+    pre: ({ ref: _ref, ...props }) => (
+      <CodeBlock {...props}>
+        <Pre>{props.children}</Pre>
+      </CodeBlock>
+    ),
+    ...reactDemos,
   } satisfies MDXComponents;
 }
 

@@ -22,7 +22,7 @@ export function SelectDemo() {
   return (
     <DemoWrapper>
       <Select items={items}>
-        <SelectTrigger className="w-full max-w-48">
+        <SelectTrigger className="w-full max-w-64">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

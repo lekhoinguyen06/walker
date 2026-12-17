@@ -3,7 +3,7 @@ import { InputDemo } from "./InputDemo";
 import { SelectDemo } from "./SelectDemo";
 import { ToastDemo } from "./ToastDemo";
 
-export const playgroundDemos = {
+export const reactDemos = {
   InputDemo,
   SelectDemo,
   DialogDemo,
