@@ -1,13 +1,14 @@
 import { dough } from "banhmi";
+import { reactDialogKeys } from "./playground/dialog.mi";
 
 export const ctx = dough({
   name: "walker",
   keys: [
-    "playground_demo",
-    "playground_demo_input",
-    "playground_demo_toast",
-    "playground_demo_select",
-    "playground_demo_dialog",
+    "playground_react",
+    "playground_react_input",
+    "playground_react_toast",
+    "playground_react_select",
+    ...reactDialogKeys,
   ],
   version: "0.1.0",
 });
