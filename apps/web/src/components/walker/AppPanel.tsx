@@ -4,8 +4,6 @@ import {
   Panel,
   PanelContent,
   PanelInput,
-  PanelMenu,
-  PanelPopup,
   PanelToastProvider,
 } from "walker-react-panel";
 
@@ -20,11 +18,6 @@ export function AppPanel() {
       >
         <PanelContent>
           <PanelInput />
-          <PanelPopup
-            tabs={{
-              default: <PanelMenu />,
-            }}
-          />
         </PanelContent>
       </Panel>
     </PanelToastProvider>

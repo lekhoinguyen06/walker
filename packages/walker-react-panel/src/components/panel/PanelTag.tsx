@@ -8,9 +8,9 @@ export function PanelTag() {
   return (
     <div className="absolute top-0 left-1/2 -translate-y-full -translate-x-1/2">
       <Button
-        variant="default"
+        variant="ghost"
         size="icon"
-        className="rounded-none border-none shadow-2xl"
+        className="rounded-none border-none shadow-lg bg-white"
         onClick={() => {
           setIsHidden(!isHidden);
         }}

@@ -7,12 +7,12 @@ import { Mouse, useWalk } from "walker-react";
 import { cn } from "@/lib/utils";
 
 export const panelContentVariants = cva(
-  "relative flex flex-col w-full p-1.5 gap-1.5 rounded-[24px] shadow-2xl",
+  "relative flex flex-col w-full p-2 gap-2 rounded-[22px] shadow-lg",
   {
     variants: {
       style: {
-        primary: "bg-primary text-primary-foreground",
-        secondary: "bg-secondary text-secondary-foreground",
+        primary: "bg-white text-primary-foreground",
+        secondary: "bg-white text-secondary-foreground",
         glass: "bg-background/80 text-foreground backdrop-blur-md",
       },
     },
@@ -35,11 +35,11 @@ export function PanelContent({ className, children }: PanelContentProps) {
   return (
     <div className={cn(panelContentVariants({ style, className }))}>
       {children}
-      <div className="w-full flex gap-1.5">
+      <div className="w-full flex gap-2 items-center">
         <Button
           variant="ghost"
-          size="icon"
-          className={cn("rounded-full", isMenuHold && "bg-accent")}
+          size="icon-lg"
+          className={cn("rounded-full text-black", isMenuHold && "bg-accent")}
           onClick={() => (tab ? setTab(null) : setTab("default"))}
         >
           <Menu />
@@ -47,7 +47,7 @@ export function PanelContent({ className, children }: PanelContentProps) {
         <PanelSuggest />
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-lg"
           className={"rounded-full relative"}
           onClick={() => mutate(context)}
         >
@@ -62,7 +62,7 @@ export function PanelContent({ className, children }: PanelContentProps) {
           <Mouse>
             <div
               className={cn(
-                "relative size-6 aspect-square flex items-center justify-center rounded-full",
+                "relative size-6 aspect-square flex items-center justify-center rounded-full text-black",
                 loading && "bg-red-500 text-white",
               )}
             >

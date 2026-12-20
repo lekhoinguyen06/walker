@@ -25,7 +25,7 @@ function conciergeSuggest({
       type: "img",
       attributes: {
         class:
-          "size-full object-fit p-1.5 hover:cursor-pointer hover:scale-120 transition-all duration-200 bg-primary",
+          "size-full object-fit p-1.5 hover:cursor-pointer hover:scale-120 transition-all duration-200 bg-white",
         url: thumbnailUrl,
         alt: "Suggest",
       },
@@ -109,11 +109,7 @@ function render(node: WalkerUINodeType) {
 
 function Suggest({ body, prompt }: SuggestType) {
   const { context, setContext } = usePanel();
-  return (
-    <div onClick={() => setContext({ ...context, userPrompt: prompt })}>
-      {render(body)}
-    </div>
-  );
+  return <div onClick={() => setContext({ ...context })}>{render(body)}</div>;
 }
 
 function SuggestThumbnail({ thumbnail }: SuggestType) {
@@ -147,7 +143,7 @@ export function PanelSuggest() {
 
   return (
     <div
-      className="w-full h-8 flex items-center justify-center rounded-full bg-muted overflow-hidden"
+      className="w-full h-9 flex items-center justify-center rounded-full bg-white overflow-hidden"
       onClick={() => {
         pushToast({
           type: "plain",

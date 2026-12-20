@@ -6,7 +6,6 @@ import { AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { PanelTag } from "./PanelTag";
 import { PanelToast } from "./PanelToast";
-import { PanelDialogContainter } from "./PanelDialog";
 import { PanelDialogProvider, usePanel, usePanelToast } from "@/hooks";
 import type { ContextType } from "walker-shared";
 import { panelContextFactory } from "@/lib/walker";
@@ -33,21 +32,18 @@ export const PANEL_POSITIONS = [
   PANEL_POSITION.BOTTOM,
 ] as const;
 
-export const panelVariants = cva(
-  "z-999999 flex flex-col w-full max-w-[90vw] sm:max-w-xl",
-  {
-    variants: {
-      position: {
-        [PANEL_POSITION.BOTTOM]: "fixed left-1/2 -translate-x-1/2 bottom-6",
-        [PANEL_POSITION.LEFT]: "fixed left-6 bottom-6",
-        [PANEL_POSITION.RIGHT]: "fixed right-6 bottom-6",
-      },
-    },
-    defaultVariants: {
-      position: "bottom",
+export const panelVariants = cva("z-999999 flex flex-col w-full max-w-xl", {
+  variants: {
+    position: {
+      [PANEL_POSITION.BOTTOM]: "fixed left-1/2 -translate-x-1/2 bottom-4",
+      [PANEL_POSITION.LEFT]: "fixed left-4 bottom-4",
+      [PANEL_POSITION.RIGHT]: "fixed right-4 bottom-4",
     },
   },
-);
+  defaultVariants: {
+    position: "bottom",
+  },
+});
 
 export type PanelProps = VariantProps<typeof panelVariants> & {
   hidden?: boolean;
@@ -99,11 +95,7 @@ export function Panel({
               panelVariants({ position: positionState, className }),
             )}
           >
-            {/* Absolute componnents */}
             <PanelTag />
-
-            {/* Flex-col components */}
-            <PanelDialogContainter />
             <PanelToast />
             {children}
           </motion.div>
