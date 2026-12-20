@@ -25,7 +25,7 @@ function conciergeSuggest({
       type: "img",
       attributes: {
         class:
-          "size-full object-fit p-1.5 hover:cursor-pointer hover:scale-120 transition-all duration-200 bg-white",
+          "wk:size-full object-fit wk:p-1.5 wk:hover:cursor-pointer wk:hover:scale-120 wk:transition-all wk:duration-200 wk:bg-white",
         url: thumbnailUrl,
         alt: "Suggest",
       },
@@ -34,13 +34,14 @@ function conciergeSuggest({
       type: "div",
       attributes: {
         class:
-          "w-full flex flex-col rounded-[24px] p-1.5 gap-1.5 bg-red-50 dark:bg-red-950 hover:cursor-pointer",
+          "wk:w-full wk:flex wk:flex-col wk:rounded-[24px] wk:p-1.5 wk:gap-1.5 wk:bg-red-50 wk:dark:bg-red-950 wk:hover:cursor-pointer",
       },
       children: [
         {
           type: "div",
           attributes: {
-            class: "w-full p-1.5 text-red-500 bg-background rounded-[16px]",
+            class:
+              "wk:w-full wk:p-1.5 wk:text-red-500 wk:bg-background wk:rounded-[16px]",
           },
           children: [
             {
@@ -54,13 +55,14 @@ function conciergeSuggest({
         {
           type: "div",
           attributes: {
-            class: "w-full h-8 flex gap-3 items-center rounded-full p-1 px-3",
+            class:
+              "wk:w-full wk:h-8 wk:flex wk:gap-3 wk:items-center wk:rounded-full wk:p-1 wk:px-3",
           },
           children: [
             {
               type: "img",
               attributes: {
-                class: "h-4",
+                class: "wk:h-4",
                 url: "https://vstaffs.com/concierge-logo.svg",
                 alt: "Concierge",
               },
@@ -68,7 +70,7 @@ function conciergeSuggest({
             {
               type: "div",
               attributes: {
-                class: "w-full text-red-500 font-semibold",
+                class: "wk:w-full wk:text-red-500 wk:font-semibold",
               },
               children: [
                 {
@@ -143,7 +145,7 @@ export function PanelSuggest() {
 
   return (
     <div
-      className="w-full h-9 flex items-center justify-center rounded-full bg-white overflow-hidden"
+      className="wk:w-full wk:h-9 wk:flex wk:items-center wk:justify-center wk:rounded-full wk:bg-white wk:overflow-hidden"
       onClick={() => {
         pushToast({
           type: "plain",

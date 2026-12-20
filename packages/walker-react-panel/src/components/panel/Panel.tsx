@@ -32,18 +32,22 @@ export const PANEL_POSITIONS = [
   PANEL_POSITION.BOTTOM,
 ] as const;
 
-export const panelVariants = cva("z-999999 flex flex-col w-full max-w-xl", {
-  variants: {
-    position: {
-      [PANEL_POSITION.BOTTOM]: "fixed left-1/2 -translate-x-1/2 bottom-4",
-      [PANEL_POSITION.LEFT]: "fixed left-4 bottom-4",
-      [PANEL_POSITION.RIGHT]: "fixed right-4 bottom-4",
+export const panelVariants = cva(
+  "wk:z-999999 wk:flex wk:flex-col wk:w-full wk:max-w-xl",
+  {
+    variants: {
+      position: {
+        [PANEL_POSITION.BOTTOM]:
+          "wk:fixed wk:left-1/2 wk:-translate-x-1/2 wk:bottom-4",
+        [PANEL_POSITION.LEFT]: "wk:fixed wk:left-4 wk:bottom-4",
+        [PANEL_POSITION.RIGHT]: "wk:fixed wk:right-4 wk:bottom-4",
+      },
+    },
+    defaultVariants: {
+      position: "bottom",
     },
   },
-  defaultVariants: {
-    position: "bottom",
-  },
-});
+);
 
 export type PanelProps = VariantProps<typeof panelVariants> & {
   hidden?: boolean;

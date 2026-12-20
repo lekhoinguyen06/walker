@@ -7,13 +7,13 @@ import { Mouse, useWalk } from "walker-react";
 import { cn } from "@/lib/utils";
 
 export const panelContentVariants = cva(
-  "relative flex flex-col w-full p-2 gap-2 rounded-[22px] shadow-lg",
+  "wk:relative wk:flex wk:flex-col wk:w-full wk:p-2 wk:gap-2 wk:rounded-[22px] wk:shadow-lg",
   {
     variants: {
       style: {
-        primary: "bg-white text-primary-foreground",
-        secondary: "bg-white text-secondary-foreground",
-        glass: "bg-background/80 text-foreground backdrop-blur-md",
+        primary: "wk:bg-white wk:text-primary-foreground",
+        secondary: "wk:bg-white wk:text-secondary-foreground",
+        glass: "wk:bg-background/80 wk:text-foreground wk:backdrop-blur-md",
       },
     },
     defaultVariants: {
@@ -35,11 +35,14 @@ export function PanelContent({ className, children }: PanelContentProps) {
   return (
     <div className={cn(panelContentVariants({ style, className }))}>
       {children}
-      <div className="w-full flex gap-2 items-center">
+      <div className="wk:w-full wk:flex wk:gap-2 wk:items-center">
         <Button
           variant="ghost"
           size="icon-lg"
-          className={cn("rounded-full text-black", isMenuHold && "bg-accent")}
+          className={cn(
+            "wk:rounded-full wk:text-black",
+            isMenuHold && "wk:bg-accent",
+          )}
           onClick={() => (tab ? setTab(null) : setTab("default"))}
         >
           <Menu />
@@ -48,13 +51,13 @@ export function PanelContent({ className, children }: PanelContentProps) {
         <Button
           variant="ghost"
           size="icon-lg"
-          className={"rounded-full relative"}
+          className={"wk:rounded-full wk:relative"}
           onClick={() => mutate(context)}
         >
           <div
             className={cn(
-              !loading ? "hidden" : "flex",
-              "absolute inset-0 m-auto size-6 aspect-square rounded-full items-center justify-center",
+              !loading ? "wk:hidden" : "wk:flex",
+              "wk:absolute wk:inset-0 wk:m-auto wk:size-6 wk:aspect-square wk:rounded-full wk:items-center wk:justify-center",
             )}
           >
             <Pause />
@@ -62,11 +65,11 @@ export function PanelContent({ className, children }: PanelContentProps) {
           <Mouse>
             <div
               className={cn(
-                "relative size-6 aspect-square flex items-center justify-center rounded-full text-black",
-                loading && "bg-red-500 text-white",
+                "wk:relative wk:size-6 wk:aspect-square wk:flex wk:items-center wk:justify-center wk:rounded-full wk:text-black",
+                loading && "wk:bg-red-500 wk:text-white",
               )}
             >
-              <div className="font-brand text-lg">W</div>
+              <div className="font-brand wk:text-lg">W</div>
             </div>
           </Mouse>
         </Button>

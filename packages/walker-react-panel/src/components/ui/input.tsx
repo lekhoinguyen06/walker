@@ -9,7 +9,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        "wk:h-8 wk:w-full wk:min-w-0 wk:rounded-lg wk:border wk:border-input wk:bg-transparent wk:px-2.5 wk:py-1 wk:text-base wk:transition-colors wk:outline-none wk:file:inline-flex wk:file:h-6 wk:file:border-0 wk:file:bg-transparent wk:file:text-sm wk:file:font-medium wk:file:text-foreground wk:placeholder:text-muted-foreground wk:focus-visible:border-ring wk:focus-visible:ring-3 wk:focus-visible:ring-ring/50 wk:disabled:pointer-events-none wk:disabled:cursor-not-allowed wk:disabled:bg-input/50 wk:disabled:opacity-50 wk:aria-invalid:border-destructive wk:aria-invalid:ring-3 wk:aria-invalid:ring-destructive/20 wk:md:text-sm wk:dark:bg-input/30 wk:dark:disabled:bg-input/80 wk:dark:aria-invalid:border-destructive/50 wk:dark:aria-invalid:ring-destructive/40",
         className,
       )}
       {...props}

@@ -16,12 +16,12 @@ export function PanelPopup({ tabs, className }: PanelPopupProps) {
         marginBottom: selectedTab ? 0 : -6,
       }}
       transition={{ duration: 0.2 }}
-      className="overflow-hidden"
+      className="wk:overflow-hidden"
     >
       <AnimatePresence>
         {selectedTab && (
           <motion.div
-            className={cn("w-full flex items-center", className)}
+            className={cn("wk:w-full wk:flex wk:items-center", className)}
             key={selectedTab}
             initial={{ y: -32, height: 0, opacity: 0 }}
             animate={{
