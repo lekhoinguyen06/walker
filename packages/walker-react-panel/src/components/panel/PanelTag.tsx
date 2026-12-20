@@ -6,11 +6,11 @@ import * as motion from "motion/react-client";
 export function PanelTag() {
   const { isHidden, setIsHidden } = usePanel();
   return (
-    <div className="absolute top-0 left-1/2 -translate-y-full -translate-x-1/2">
+    <div className="wk:absolute wk:top-0 wk:left-1/2 wk:-translate-y-full wk:-translate-x-1/2">
       <Button
         variant="ghost"
         size="icon"
-        className="rounded-none border-none shadow-lg bg-white"
+        className="wk:rounded-none wk:border-none wk:shadow-lg wk:bg-white"
         onClick={() => {
           setIsHidden(!isHidden);
         }}

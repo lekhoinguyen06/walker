@@ -31,12 +31,12 @@ function HoverCardContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className="isolate z-50"
+        className="wk:isolate wk:z-50"
       >
         <PreviewCardPrimitive.Popup
           data-slot="hover-card-content"
           className={cn(
-            "z-50 w-64 origin-(--transform-origin) rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "wk:z-50 wk:w-64 wk:origin-(--transform-origin) wk:rounded-lg wk:bg-popover wk:p-2.5 wk:text-sm wk:text-popover-foreground wk:shadow-md wk:ring-1 wk:ring-foreground/10 wk:outline-hidden wk:duration-100 wk:data-[side=bottom]:slide-in-from-top-2 wk:data-[side=inline-end]:slide-in-from-left-2 wk:data-[side=inline-start]:slide-in-from-right-2 wk:data-[side=left]:slide-in-from-right-2 wk:data-[side=right]:slide-in-from-left-2 wk:data-[side=top]:slide-in-from-bottom-2 wk:data-open:animate-in wk:data-open:fade-in-0 wk:data-open:zoom-in-95 wk:data-closed:animate-out wk:data-closed:fade-out-0 wk:data-closed:zoom-out-95",
             className,
           )}
           {...props}

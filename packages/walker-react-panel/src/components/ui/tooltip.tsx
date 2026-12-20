@@ -43,18 +43,18 @@ function TooltipContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className="isolate z-50"
+        className="wk:isolate wk:z-50"
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "wk:z-50 wk:inline-flex wk:w-fit wk:max-w-xs wk:origin-(--transform-origin) wk:items-center wk:gap-1.5 wk:rounded-md wk:bg-foreground wk:px-3 wk:py-1.5 wk:text-xs wk:text-background wk:has-data-[slot=kbd]:pr-1.5 wk:data-[side=bottom]:slide-in-from-top-2 wk:data-[side=inline-end]:slide-in-from-left-2 wk:data-[side=inline-start]:slide-in-from-right-2 wk:data-[side=left]:slide-in-from-right-2 wk:data-[side=right]:slide-in-from-left-2 wk:data-[side=top]:slide-in-from-bottom-2 wk:**:data-[slot=kbd]:relative wk:**:data-[slot=kbd]:isolate wk:**:data-[slot=kbd]:z-50 wk:**:data-[slot=kbd]:rounded-sm wk:data-[state=delayed-open]:animate-in wk:data-[state=delayed-open]:fade-in-0 wk:data-[state=delayed-open]:zoom-in-95 wk:data-open:animate-in wk:data-open:fade-in-0 wk:data-open:zoom-in-95 wk:data-closed:animate-out wk:data-closed:fade-out-0 wk:data-closed:zoom-out-95",
             className,
           )}
           {...props}
         >
           {children}
-          <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
+          <TooltipPrimitive.Arrow className="wk:z-50 wk:size-2.5 wk:translate-y-[calc(-50%-2px)] wk:rotate-45 wk:rounded-[2px] wk:bg-foreground wk:fill-foreground wk:data-[side=bottom]:top-1 wk:data-[side=inline-end]:top-1/2! wk:data-[side=inline-end]:-left-1 wk:data-[side=inline-end]:-translate-y-1/2 wk:data-[side=inline-start]:top-1/2! wk:data-[side=inline-start]:-right-1 wk:data-[side=inline-start]:-translate-y-1/2 wk:data-[side=left]:top-1/2! wk:data-[side=left]:-right-1 wk:data-[side=left]:-translate-y-1/2 wk:data-[side=right]:top-1/2! wk:data-[side=right]:-left-1 wk:data-[side=right]:-translate-y-1/2 wk:data-[side=top]:-bottom-2.5" />
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>

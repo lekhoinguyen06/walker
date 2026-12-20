@@ -5,17 +5,18 @@ import { cn } from "@/lib/utils";
 import { usePanel, usePanelToast } from "@/hooks";
 
 const panelToastVariants = cva(
-  "w-full flex flex-col pb-6 -mb-6 rounded-t-[24px]",
+  "wk:w-full wk:flex wk:flex-col wk:pb-6 wk:-mb-6 wk:rounded-t-[24px]",
   {
     variants: {
       type: {
-        walking: "bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-50",
-        info: "bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-50",
+        walking:
+          "wk:bg-gray-50 wk:text-gray-900 wk:dark:bg-gray-950 wk:dark:text-gray-50",
+        info: "wk:bg-blue-50 wk:text-blue-900 wk:dark:bg-blue-950 wk:dark:text-blue-50",
         success:
-          "bg-green-50 text-green-900 dark:bg-green-950 dark:text-green-50",
-        warn: "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-50",
-        error: "bg-red-50 text-destructive dark:bg-red-950",
-        plain: "bg-white dark:bg-black",
+          "wk:bg-green-50 wk:text-green-900 wk:dark:bg-green-950 wk:dark:text-green-50",
+        warn: "wk:bg-amber-50 wk:text-amber-900 wk:dark:bg-amber-950 wk:dark:text-amber-50",
+        error: "wk:bg-red-50 wk:text-destructive wk:dark:bg-red-950",
+        plain: "wk:bg-white wk:dark:bg-black",
       },
     },
     defaultVariants: {
@@ -54,14 +55,14 @@ export function PanelToast() {
           transition={{ duration: 0.4, type: "spring" }}
           className={cn(panelToastVariants({ type: toast.type }))}
         >
-          <div className="w-full min-w-full flex flex-col items-stretch justify-center mb-1.5 min-h-8">
+          <div className="wk:w-full wk:min-w-full wk:flex wk:flex-col wk:items-stretch wk:justify-center wk:mb-1.5 wk:min-h-8">
             {toast.render ? (
               toast.render
             ) : (
               <span
                 className={cn(
-                  "text-sm px-6",
-                  toast.type === "walking" ? "shimmer" : "",
+                  "wk:text-sm wk:px-6",
+                  toast.type === "walking" ? "wk:shimmer" : "",
                 )}
               >
                 {toast.message}
