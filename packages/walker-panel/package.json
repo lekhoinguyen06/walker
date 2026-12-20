@@ -1,0 +1,34 @@
+{
+  "name": "walker-panel",
+  "version": "0.1.0",
+  "description": "Walker Panel component for Walker Client",
+  "license": "MIT",
+  "author": "Lê Khôi Nguyên",
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist && tsc -p tsconfig.build.json",
+    "dev": "concurrently -n build,types \"bun build ./src/index.ts --outdir ./dist --watch\" \"tsc -p tsconfig.build.json --watch\"",
+    "typecheck": "bun check"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./index.css": "./dist/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^10.1.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  }
+}
