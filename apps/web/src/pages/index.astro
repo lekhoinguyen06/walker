@@ -8,6 +8,7 @@ import F4 from "@/assets/frame-04.svg";
 import F5 from "@/assets/frame-05.svg";
 import ConciergeInline from "@/assets/concierge-inline.svg";
 import { Button } from "@/components/ui/button";
+import Panel from "@/components/playground/walker/panel.astro";
 ---
 
 <Layout
@@ -32,7 +33,7 @@ import { Button } from "@/components/ui/button";
         <F5 class="h-16" />
       </div>
     </div>
-    <div class="fixed bottom-0 flex w-full justify-center items-center">
+    <div class="fixed top-0 flex w-full justify-center items-center">
       <div class="flex items-center gap-4 overflow-x-scroll scroll-fade scrollbar-none bg-white">
         <a href={docsRoute + "/home"}>
           <Button
@@ -44,7 +45,7 @@ import { Button } from "@/components/ui/button";
             Docs
           </Button>
         </a>
-        <a href="/playground/react">
+        <a href={docsRoute + "/playground/react"}>
           <Button
             client:load
             variant="link"
@@ -87,9 +88,6 @@ import { Button } from "@/components/ui/button";
         </a>
       </div>
     </div>
-    <walker-panel></walker-panel>
-    <script>
-      import "walker-panel";
-    </script>
+    <Panel />
   </div>
 </Layout>
