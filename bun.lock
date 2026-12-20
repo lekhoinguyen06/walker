@@ -141,6 +141,10 @@
         "sharp": "^0.35.6",
         "takumi-js": "^2.22.1",
         "tw-animate-css": "^1.5.0",
+        "walker-dom": "workspace:^",
+        "walker-react": "workspace:^",
+        "walker-react-panel": "workspace:^",
+        "walker-shared": "workspace:^",
       },
       "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",

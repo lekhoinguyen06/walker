@@ -4,6 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import { Docs } from "@/components/docs";
 import { source } from "@/lib/source";
 import { getPageImageUrl, gitConfig } from "@/lib/shared";
+import { AppPanel } from "@/components/walker/AppPanel";
 
 export const prerender = true;
 
@@ -40,4 +41,5 @@ const pageTree = await source.serializePageTree(source.getPageTree());
   >
     <Content />
   </Docs>
+  <AppPanel client:load />
 </Layout>
