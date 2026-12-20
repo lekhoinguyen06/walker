@@ -238,6 +238,7 @@
         "@tailwindcss/postcss": "^4.3.3",
         "@types/node": "^24.13.2",
         "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
         "bunup": "^0.16.32",
         "clsx": "^2.1.1",
         "postcss": "^8.5.26",

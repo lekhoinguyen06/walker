@@ -1,4 +1,3 @@
-import "@/styles/globals.css";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useEffect, useRef, type ReactNode } from "react";
 import * as motion from "motion/react-client";
@@ -6,9 +5,15 @@ import { AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { PanelTag } from "./PanelTag";
 import { PanelToast } from "./PanelToast";
-import { PanelDialogProvider, usePanel, usePanelToast } from "@/hooks";
+import {
+  PanelDialogProvider,
+  PanelToastProvider,
+  usePanel,
+  usePanelToast,
+} from "@/hooks";
 import type { ContextType } from "walker-shared";
 import { panelContextFactory } from "@/lib/walker";
+import ShadowPanel from "./ShadowPanel";
 
 export function togglePanelPosition(position: PanelPosition): PanelPosition {
   const index = PANEL_POSITIONS.indexOf(position);
@@ -56,7 +61,17 @@ export type PanelProps = VariantProps<typeof panelVariants> & {
   children?: ReactNode;
 };
 
-export function Panel({
+export function Panel(props: PanelProps): ReactNode {
+  return (
+    <ShadowPanel>
+      <PanelToastProvider>
+        <PanelRoot {...props} />
+      </PanelToastProvider>
+    </ShadowPanel>
+  );
+}
+
+export function PanelRoot({
   position = "bottom",
   context,
   hidden,
