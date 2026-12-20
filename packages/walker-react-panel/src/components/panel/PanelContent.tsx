@@ -11,8 +11,8 @@ export const panelContentVariants = cva(
   {
     variants: {
       style: {
-        primary: "wk:bg-white wk:text-primary-foreground",
-        secondary: "wk:bg-white wk:text-secondary-foreground",
+        primary: "wk:bg-background wk:text-primary",
+        secondary: "wk:bg-foreground wk:text-secondary",
         glass: "wk:bg-background/80 wk:text-foreground wk:backdrop-blur-md",
       },
     },
@@ -39,10 +39,7 @@ export function PanelContent({ className, children }: PanelContentProps) {
         <Button
           variant="ghost"
           size="icon-lg"
-          className={cn(
-            "wk:rounded-full wk:text-black",
-            isMenuHold && "wk:bg-accent",
-          )}
+          className={cn("wk:rounded-full", isMenuHold && "wk:bg-accent")}
           onClick={() => (tab ? setTab(null) : setTab("default"))}
         >
           <Menu />
@@ -65,11 +62,11 @@ export function PanelContent({ className, children }: PanelContentProps) {
           <Mouse>
             <div
               className={cn(
-                "wk:relative wk:size-6 wk:aspect-square wk:flex wk:items-center wk:justify-center wk:rounded-full wk:text-black",
-                loading && "wk:bg-red-500 wk:text-white",
+                "wk:relative wk:size-6 wk:aspect-square wk:flex wk:items-center wk:justify-center wk:rounded-full",
+                loading && "wk:bg-destructive wk:text-destructive-foreground",
               )}
             >
-              <div className="font-brand wk:text-lg">W</div>
+              <div className="wk:font-brand wk:text-lg">W</div>
             </div>
           </Mouse>
         </Button>

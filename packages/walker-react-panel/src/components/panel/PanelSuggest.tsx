@@ -25,7 +25,7 @@ function conciergeSuggest({
       type: "img",
       attributes: {
         class:
-          "wk:size-full object-fit wk:p-1.5 wk:hover:cursor-pointer wk:hover:scale-120 wk:transition-all wk:duration-200 wk:bg-white",
+          "wk:size-full object-fit wk:p-1.5 wk:hover:cursor-pointer wk:hover:scale-120 wk:transition-all wk:duration-200 wk:bg-background",
         url: thumbnailUrl,
         alt: "Suggest",
       },
@@ -145,7 +145,7 @@ export function PanelSuggest() {
 
   return (
     <div
-      className="wk:w-full wk:h-9 wk:flex wk:items-center wk:justify-center wk:rounded-full wk:bg-white wk:overflow-hidden"
+      className="wk:w-full wk:h-9 wk:flex wk:items-center wk:justify-center wk:rounded-full wk:bg-background wk:overflow-hidden"
       onClick={() => {
         pushToast({
           type: "plain",

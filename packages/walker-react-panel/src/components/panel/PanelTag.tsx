@@ -10,7 +10,7 @@ export function PanelTag() {
       <Button
         variant="ghost"
         size="icon"
-        className="wk:rounded-none wk:border-none wk:shadow-lg wk:bg-white"
+        className="wk:rounded-none wk:border-none wk:shadow-lg wk:bg-background"
         onClick={() => {
           setIsHidden(!isHidden);
         }}

@@ -17,7 +17,7 @@ export function PanelInput({ className }: PanelInputProps) {
       id="walk-input"
       placeholder="Let's take a walk"
       className={cn(
-        "wk:w-full min-h-none wk:min-h-8 wk:h-fit wk:rounded-[16px] wk:text-foreground wk:border-none wk:bg-white",
+        "wk:w-full min-h-none wk:min-h-8 wk:h-fit wk:rounded-[16px] wk:border-none wk:bg-background",
         className,
       )}
       value={user.prompt}
