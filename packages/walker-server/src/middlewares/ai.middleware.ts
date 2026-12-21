@@ -1,11 +1,11 @@
-import type { LanguageModel } from "ai";
 import type { RequestHandler } from "itty-router";
+import type { AI } from "../shared/types/ai.type";
 
 type RequestWithAI = {
-  ai: LanguageModel;
+  ai: AI;
 };
 
-export function withAI(ai: LanguageModel): RequestHandler<RequestWithAI> {
+export function withAI(ai: AI): RequestHandler<RequestWithAI> {
   return async (req) => {
     req.ai = ai;
   };
