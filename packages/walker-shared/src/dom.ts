@@ -1,5 +1,5 @@
-import type { CommandType } from "./command.dto";
-import type { ActionType } from "./action.dto";
+import type { CommandType } from "./command";
+import type { ActionType } from "./action";
 
 export interface HookType {
   handler?: (action: CommandType, ctx: ContextType) => Promise<string | void>;

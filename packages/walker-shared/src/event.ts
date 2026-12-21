@@ -1,5 +1,5 @@
 import z from "zod";
-import { CommandSchema } from "./command.dto";
+import { CommandSchema } from "./command";
 
 export const EventSchema = z
   .object({

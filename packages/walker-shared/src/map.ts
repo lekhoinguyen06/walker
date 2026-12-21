@@ -1,5 +1,5 @@
 import z from "zod";
-import { ItemSchema } from "./item.dto";
+import { ItemSchema } from "./item";
 
 export const MapSchema = z.array(ItemSchema);
 
