@@ -26,10 +26,10 @@
   "devDependencies": {
     "@commitlint/cli": "^20.5.3",
     "@commitlint/config-conventional": "^20.5.3",
-    "eslint": "^10.11.0",
+    "eslint": "^10.17.0",
     "husky": "^9.1.7",
-    "prettier": "^3.9.9",
-    "turbo": "^2.11.4",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
     "@types/bun": "latest"
   },
   "lint-staged": {
@@ -43,8 +43,8 @@
     "packages/*"
   ],
   "dependencies": {
-    "banhmi": "^0.1.5",
-    "lint-staged": "^17.5.1"
+    "banhmi": "^0.1.8",
+    "lint-staged": "^17.7.1"
   },
   "peerDependencies": {
     "typescript": "^7.0.2"
