@@ -2,7 +2,8 @@ import { persistentJSON } from "@nanostores/persistent";
 import type {
   ActionType,
   ContextType,
-  HistoryItemType,
+  EventType,
+  MessageType,
   MapType,
 } from "walker-shared";
 import { getUserPrompt } from "./user.store";

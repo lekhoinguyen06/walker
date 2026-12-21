@@ -1,8 +1,8 @@
-import type { ActionType, ContextType } from "walker-shared";
+import type { ActionType, CommandType, ContextType } from "walker-shared";
 import { executeFlow } from "./flow";
 import { getUniqueFlowsFromMap, mapper } from "./map";
 import {
-  $action,
+  $command,
   $history,
   $user,
   getUserPrompt,
@@ -24,8 +24,8 @@ export async function walk(ctx: ContextType): Promise<void> {
   const uniqueFlowKeys = getUniqueFlowsFromMap(map);
 
   // Request
-  let queue = $action.get();
-  let action: ActionType | null = null;
+  let queue = $command.get();
+  let command: CommandType | null = null;
   let histories = $history.get();
 
   try {

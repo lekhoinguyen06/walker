@@ -5,7 +5,7 @@ import type {
   MapType,
 } from "walker-shared";
 import { wait } from "./utils";
-import { $action, pushLog, recordHistory } from "./stores";
+import { $command, pushLog, recordHistory } from "./stores";
 import { walk } from "./walk";
 import { WALKER_MISTAKE_MSG, WalkerError } from "./error";
 
@@ -51,7 +51,7 @@ export async function executeFlow({
       await wait(gap);
     }
 
-    const queue = $action.get();
+    const queue = $command.get();
     if (queue.length > 0) {
       await walk(ctx);
     }
