@@ -1,10 +1,10 @@
 import { defineConfig } from "bunup";
 
-export default defineConfig({
+const config: ReturnType<typeof defineConfig> = defineConfig({
   entry: "src/index.ts",
-  name: "node",
-  format: ["esm", "cjs"],
-  target: "node",
-  minify: true,
-  dts: true,
+  dts: {
+    inferTypes: true,
+  },
 });
+
+export default config;

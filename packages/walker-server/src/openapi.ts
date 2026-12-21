@@ -1,4 +1,4 @@
-import { createDocument } from "zod-openapi";
+import { createDocument, type oas31 } from "zod-openapi";
 import {
   MessageResponseSchema,
   type MessageResponseDTO,
@@ -9,7 +9,9 @@ import {
   type WalkResponseBodyDTO,
 } from "./routes/walk/walk.dto";
 
-export const openapiDocument = createDocument({
+export type OpenAPIDocument = ReturnType<typeof createDocument>;
+
+export const openapiDocument: OpenAPIDocument = createDocument({
   openapi: "3.1.0",
   info: {
     title: "Walker Server API",

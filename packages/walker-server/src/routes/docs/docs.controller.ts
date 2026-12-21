@@ -1,4 +1,4 @@
-import { openapiDocument } from "../../openapi";
+import { openapiDocument, type OpenAPIDocument } from "../../openapi";
 
 const html = `
 <!doctype html>
@@ -31,6 +31,6 @@ export const docsController = async () => {
   });
 };
 
-export const specsController = async () => {
+export const specsController = async (): Promise<OpenAPIDocument> => {
   return openapiDocument;
 };
