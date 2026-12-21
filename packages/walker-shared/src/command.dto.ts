@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const ActionSchema = z
+export const CommandSchema = z
   .object({
     itemId: z.string(),
     flowCommand: z.string(),
@@ -9,8 +9,8 @@ export const ActionSchema = z
   })
   .loose();
 
-export type ActionType<
+export type CommandType<
   T extends Record<string, unknown> = Record<string, unknown>,
-> = z.infer<typeof ActionSchema> & {
+> = z.infer<typeof CommandSchema> & {
   body: T;
 };
