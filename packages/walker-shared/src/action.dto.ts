@@ -1,11 +1,11 @@
 import z from "zod";
 
-export const FlowSchema = z
+export const ActionSchema = z
   .object({
-    command: z.string(),
+    key: z.string(),
     description: z.string().optional(),
     schema: z.string().optional(),
   })
   .loose();
 
-export type FlowType = z.infer<typeof FlowSchema>;
+export type ActionType = z.infer<typeof ActionSchema>;
