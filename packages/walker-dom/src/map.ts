@@ -19,12 +19,12 @@ export function mapper(): MapType {
   }));
 }
 
-export function getUniqueFlowsFromMap(map: MapType): Set<string> {
-  const uniqueFlowKeys: Set<string> = new Set(["none"]);
+export function getUniqueActionsKeyFromMap(map: MapType): Set<string> {
+  const uniqueActionKeys: Set<string> = new Set(["none"]);
   for (const item of map) {
-    for (const flowKey of item.flows ?? []) {
-      uniqueFlowKeys.add(flowKey);
+    for (const actionKey of item.flows ?? []) {
+      uniqueActionKeys.add(actionKey);
     }
   }
-  return uniqueFlowKeys;
+  return uniqueActionKeys;
 }
