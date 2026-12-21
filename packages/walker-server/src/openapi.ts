@@ -2,14 +2,12 @@ import { createDocument } from "zod-openapi";
 import {
   MessageResponseSchema,
   type MessageResponseDTO,
-} from "./shared/dto/res.dto";
+} from "./shared/dtos/res.dto";
 import {
   WalkRequestBodySchema,
   WalkResponseBodySchema,
-  type WalkRequestBodyDTO,
   type WalkResponseBodyDTO,
 } from "./routes/walk/walk.dto";
-import { ChatRequestBodySchema } from "./routes/chat/chat.dto";
 
 export const openapiDocument = createDocument({
   openapi: "3.1.0",
@@ -54,54 +52,18 @@ export const openapiDocument = createDocument({
               "application/json": {
                 schema: WalkResponseBodySchema,
                 example: {
-                  action: {
-                    flowCommand: "click",
+                  command: {
+                    _tag: "command",
+                    actionKey: "click",
                     message: "Clicking the start button to begin the tour.",
                     itemId: "app::button",
                     body: {},
-                  },
-                  metadata: {
-                    timestamp: new Date(),
-                    usage: {
-                      inputTokens: 1005,
-                      inputTokenDetails: {
-                        noCacheTokens: 1005,
-                        cacheReadTokens: 0,
-                        cacheWriteTokens: 0,
-                      },
-                      outputTokens: 293,
-                      outputTokenDetails: {
-                        textTokens: 54,
-                        reasoningTokens: 239,
-                      },
-                      totalTokens: 1298,
-                    },
                   },
                 } satisfies WalkResponseBodyDTO,
               },
             },
           },
         },
-      },
-    },
-    "/api/walker/chat": {
-      post: {
-        requestBody: {
-          content: {
-            "application/json": {
-              schema: ChatRequestBodySchema,
-              example: {
-                messages: [
-                  {
-                    role: "user",
-                    content: "Hello, Walker! Give me a random positive quote.",
-                  },
-                ],
-              },
-            },
-          },
-        },
-        responses: {},
       },
     },
   },
