@@ -1,10 +1,11 @@
 import z from "zod";
 import { CommandSchema } from "./command";
+import { MessageSchema } from "./message";
 
 export const EventSchema = z
   .object({
-    source: z.literal(["client", "server"]),
-    content: CommandSchema,
+    _tag: z.literal("event"),
+    content: z.union([CommandSchema, MessageSchema]),
   })
   .loose();
 

@@ -2,6 +2,7 @@ import z from "zod";
 
 export const MessageSchema = z
   .object({
+    _tag: z.literal("message"),
     source: z.literal(["client", "server"]),
     content: z.string(),
   })
