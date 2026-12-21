@@ -26,40 +26,39 @@ export type GetApiWalkerHealthResponse =
 
 export type PostApiWalkerWalkData = {
   body?: {
-    histories: Array<{
-      action: {
-        itemId: string;
-        flowCommand: string;
-        message: string;
-        body: {
-          [key: string]: unknown;
-        };
-        [key: string]: unknown;
-      };
-      userPrompt: string;
-      map: Array<{
-        id: string;
-        description?: string;
-        state?: string;
-        flows?: Array<string>;
-      }>;
-      logs: Array<string>;
-      timestamp: string;
-    }>;
-    flows: Array<{
-      command: string;
+    actions: Array<{
+      _tag: "action";
+      key: string;
       description?: string;
       schema?: string;
       [key: string]: unknown;
     }>;
+    channel: Array<{
+      _tag: "message";
+      source: "client" | "server";
+      content:
+        | {
+            _tag: "command";
+            itemId: string;
+            actionKey: string;
+            message: string;
+            body: {
+              [key: string]: unknown;
+            };
+            [key: string]: unknown;
+          }
+        | string;
+      timestamp: string;
+      [key: string]: unknown;
+    }>;
     map: Array<{
+      _tag: "item";
       id: string;
       description?: string;
       state?: string;
       flows?: Array<string>;
     }>;
     skills: Array<string>;
-    userPrompt: string;
   };
   path?: never;
   query?: never;
@@ -71,35 +70,18 @@ export type PostApiWalkerWalkResponses = {
    * 200 OK
    */
   200: {
-    action: {
+    command: {
+      _tag: "command";
       itemId: string;
-      flowCommand: string;
+      actionKey: string;
       message: string;
       body: {
         [key: string]: unknown;
       };
       [key: string]: unknown;
     };
-    metadata: {
-      timestamp: string;
-      usage: {
-        [key: string]: unknown;
-      };
-    };
   };
 };
 
 export type PostApiWalkerWalkResponse =
   PostApiWalkerWalkResponses[keyof PostApiWalkerWalkResponses];
-
-export type PostApiWalkerChatData = {
-  body?: {
-    messages: Array<{
-      role: "user" | "assistant" | "system";
-      content: string;
-    }>;
-  };
-  path?: never;
-  query?: never;
-  url: "/api/walker/chat";
-};

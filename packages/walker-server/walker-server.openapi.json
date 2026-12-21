@@ -44,91 +44,16 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "histories": {
+                  "actions": {
                     "type": "array",
                     "items": {
                       "type": "object",
                       "properties": {
-                        "action": {
-                          "type": "object",
-                          "properties": {
-                            "itemId": {
-                              "type": "string"
-                            },
-                            "flowCommand": {
-                              "type": "string"
-                            },
-                            "message": {
-                              "type": "string"
-                            },
-                            "body": {
-                              "type": "object",
-                              "propertyNames": {
-                                "type": "string"
-                              },
-                              "additionalProperties": {}
-                            }
-                          },
-                          "required": [
-                            "itemId",
-                            "flowCommand",
-                            "message",
-                            "body"
-                          ],
-                          "additionalProperties": {}
+                        "_tag": {
+                          "type": "string",
+                          "const": "action"
                         },
-                        "userPrompt": {
-                          "type": "string"
-                        },
-                        "map": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "string"
-                              },
-                              "description": {
-                                "type": "string"
-                              },
-                              "state": {
-                                "type": "string"
-                              },
-                              "flows": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "required": ["id"]
-                          }
-                        },
-                        "logs": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "timestamp": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "action",
-                        "userPrompt",
-                        "map",
-                        "logs",
-                        "timestamp"
-                      ]
-                    }
-                  },
-                  "flows": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "command": {
+                        "key": {
                           "type": "string"
                         },
                         "description": {
@@ -138,7 +63,70 @@
                           "type": "string"
                         }
                       },
-                      "required": ["command"],
+                      "required": ["_tag", "key"],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "channel": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "_tag": {
+                          "type": "string",
+                          "const": "message"
+                        },
+                        "source": {
+                          "type": "string",
+                          "enum": ["client", "server"]
+                        },
+                        "content": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "_tag": {
+                                  "type": "string",
+                                  "const": "command"
+                                },
+                                "itemId": {
+                                  "type": "string"
+                                },
+                                "actionKey": {
+                                  "type": "string"
+                                },
+                                "message": {
+                                  "type": "string"
+                                },
+                                "body": {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "type": "string"
+                                  },
+                                  "additionalProperties": {}
+                                }
+                              },
+                              "required": [
+                                "_tag",
+                                "itemId",
+                                "actionKey",
+                                "message",
+                                "body"
+                              ],
+                              "additionalProperties": {}
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": ["_tag", "source", "content", "timestamp"],
                       "additionalProperties": {}
                     }
                   },
@@ -147,6 +135,10 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "_tag": {
+                          "type": "string",
+                          "const": "item"
+                        },
                         "id": {
                           "type": "string"
                         },
@@ -163,7 +155,7 @@
                           }
                         }
                       },
-                      "required": ["id"]
+                      "required": ["_tag", "id"]
                     }
                   },
                   "skills": {
@@ -171,18 +163,9 @@
                     "items": {
                       "type": "string"
                     }
-                  },
-                  "userPrompt": {
-                    "type": "string"
                   }
                 },
-                "required": [
-                  "histories",
-                  "flows",
-                  "map",
-                  "skills",
-                  "userPrompt"
-                ]
+                "required": ["actions", "channel", "map", "skills"]
               }
             }
           }
@@ -193,40 +176,28 @@
             "content": {
               "application/json": {
                 "example": {
-                  "action": {
-                    "flowCommand": "click",
+                  "command": {
+                    "_tag": "command",
+                    "actionKey": "click",
                     "message": "Clicking the start button to begin the tour.",
                     "itemId": "app::button",
                     "body": {}
-                  },
-                  "metadata": {
-                    "timestamp": "2026-11-13T05:45:14.667Z",
-                    "usage": {
-                      "inputTokens": 1005,
-                      "inputTokenDetails": {
-                        "noCacheTokens": 1005,
-                        "cacheReadTokens": 0,
-                        "cacheWriteTokens": 0
-                      },
-                      "outputTokens": 293,
-                      "outputTokenDetails": {
-                        "textTokens": 54,
-                        "reasoningTokens": 239
-                      },
-                      "totalTokens": 1298
-                    }
                   }
                 },
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "action": {
+                    "command": {
                       "type": "object",
                       "properties": {
+                        "_tag": {
+                          "type": "string",
+                          "const": "command"
+                        },
                         "itemId": {
                           "type": "string"
                         },
-                        "flowCommand": {
+                        "actionKey": {
                           "type": "string"
                         },
                         "message": {
@@ -240,75 +211,23 @@
                           "additionalProperties": {}
                         }
                       },
-                      "required": ["itemId", "flowCommand", "message", "body"],
+                      "required": [
+                        "_tag",
+                        "itemId",
+                        "actionKey",
+                        "message",
+                        "body"
+                      ],
                       "additionalProperties": {}
-                    },
-                    "metadata": {
-                      "type": "object",
-                      "properties": {
-                        "timestamp": {
-                          "type": "string"
-                        },
-                        "usage": {
-                          "type": "object",
-                          "propertyNames": {
-                            "type": "string"
-                          },
-                          "additionalProperties": {}
-                        }
-                      },
-                      "required": ["timestamp", "usage"],
-                      "additionalProperties": false
                     }
                   },
-                  "required": ["action", "metadata"],
+                  "required": ["command"],
                   "additionalProperties": false
                 }
               }
             }
           }
         }
-      }
-    },
-    "/api/walker/chat": {
-      "post": {
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "example": {
-                "messages": [
-                  {
-                    "role": "user",
-                    "content": "Hello, Walker! Give me a random positive quote."
-                  }
-                ]
-              },
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "messages": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "role": {
-                          "type": "string",
-                          "enum": ["user", "assistant", "system"]
-                        },
-                        "content": {
-                          "type": "string"
-                        }
-                      },
-                      "required": ["role", "content"]
-                    }
-                  }
-                },
-                "required": ["messages"]
-              }
-            }
-          }
-        },
-        "responses": {}
       }
     }
   }

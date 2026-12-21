@@ -1,6 +1,6 @@
 import type { ContextType } from "walker-shared";
 import { getUniqueActionsKeyFromMap, mapper } from "./map";
-import { $command, getUserPrompt } from "./stores";
+import { $command, $message } from "./stores";
 import { wait } from "./utils";
 import { WalkerError } from "./error";
 import { postApiWalkerWalk } from "walker-client";
@@ -33,41 +33,41 @@ export async function walk(ctx: ContextType): Promise<void> {
         baseUrl: ctx.baseUrl,
       });
 
-      //       const result = await postApiWalkerWalk({
-      //         client,
-      //         body: {
-      //           actions: ctx.actions.filter((action) => actionsKey.has(action.key)),
-      //           map,
-      //           skills: [],
-      //           userPrompt: getUserPrompt(),
-      //         },
-      //       });
-      //
-      //       if (result.error instanceof Error) {
-      //         throw new WalkerError({
-      //           retry: true,
-      //           message: `Something went wrong.`,
-      //           detail: result.error.message,
-      //         });
-      //       }
-      //
-      //       if (!result.data?.action) {
-      //         throw new WalkerError({
-      //           retry: true,
-      //           message: "No action received from server.",
-      //           detail: "Server response: " + JSON.stringify(result.data),
-      //         });
-      //       }
-      //
-      //       console.log(
-      //         "[Walker][Debug] Received action from server: ",
-      //         result.data.action,
-      //       );
-      //
-      //       await execute({
-      //         command: result.data.command,
-      //         ctx,
-      //       });
+      const result = await postApiWalkerWalk({
+        client,
+        body: {
+          actions: ctx.actions.filter((action) => actionsKey.has(action.key)),
+          channel: $message.get(),
+          map,
+          skills: [],
+        },
+      });
+
+      if (result.error instanceof Error) {
+        throw new WalkerError({
+          retry: true,
+          message: `Something went wrong.`,
+          detail: result.error.message,
+        });
+      }
+
+      if (!result.data?.command) {
+        throw new WalkerError({
+          retry: true,
+          message: "No command received from server.",
+          detail: "Server response: " + JSON.stringify(result.data),
+        });
+      }
+
+      console.log(
+        "[Walker][Debug] Received command from server: ",
+        result.data.command,
+      );
+
+      await execute({
+        command: result.data.command,
+        ctx,
+      });
     } else {
       let nextCommand = commandsQueue.shift();
       $command.set(commandsQueue);
