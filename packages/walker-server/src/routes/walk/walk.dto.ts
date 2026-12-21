@@ -2,24 +2,19 @@ import z from "zod";
 import {
   MapSchema,
   ActionSchema,
-  FlowSchema,
-  HistoryItemSchema,
+  MessageSchema,
+  CommandSchema,
 } from "walker-shared";
 
 export const WalkRequestBodySchema = z.object({
-  histories: z.array(HistoryItemSchema),
-  flows: z.array(FlowSchema),
+  actions: z.array(ActionSchema),
+  channel: z.array(MessageSchema),
   map: MapSchema,
   skills: z.array(z.string()),
-  userPrompt: z.string(),
 });
 
 export const WalkResponseBodySchema = z.object({
-  action: ActionSchema,
-  metadata: z.object({
-    timestamp: z.date(),
-    usage: z.record(z.string(), z.any()),
-  }),
+  command: CommandSchema,
 });
 
 export type WalkRequestBodyDTO = z.infer<typeof WalkRequestBodySchema>;

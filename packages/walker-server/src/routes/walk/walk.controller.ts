@@ -1,54 +1,46 @@
 import { StatusError, type IRequestStrict } from "itty-router";
 import {
   WalkRequestBodySchema,
+  WalkResponseBodySchema,
   type WalkRequestBodyDTO,
   type WalkResponseBodyDTO,
 } from "./walk.dto";
-import { generateText, Output, type LanguageModel } from "ai";
 import { ActionSchema } from "walker-shared";
-import type { ErrorResponseDTO } from "../../shared/dto/res.dto";
+import type { ErrorResponseDTO } from "../../shared/dtos/res.dto";
 import { walker_skill_all$4535 } from "walker-skill";
+import type { AI } from "../../shared/types/ai.type";
 
 type WalkRequestType = {
   content: WalkRequestBodyDTO | undefined;
-  ai: LanguageModel;
+  ai: AI;
 } & IRequestStrict;
 
 export const walkController = async (req: WalkRequestType) => {
   try {
-    const body = WalkRequestBodySchema.safeParse(req.content);
+    const parsedBody = WalkRequestBodySchema.safeParse(req.content);
     const ai = req.ai;
 
-    if (!body.success) {
+    if (!parsedBody.success) {
       throw new StatusError(400, {
         status: 400,
-        message: JSON.parse(body.error.message),
-        error: body.error.message,
+        message: JSON.parse(parsedBody.error.message),
+        error: parsedBody.error.message,
       } satisfies ErrorResponseDTO);
     }
 
-    const walker = await generateText({
-      model: ai,
-      output: Output.object({
-        schema: ActionSchema,
-      }),
-      prompt: JSON.stringify({
-        ...body.data,
-        skills: [walker_skill_all$4535, ...body.data.skills],
-      } as WalkRequestBodyDTO),
-      maxOutputTokens: 10000,
-      reasoning: "low",
-      toolChoice: "none",
-      // temperature: 0.2,
-    });
+    const response = await ai.walk(parsedBody.data);
 
-    return {
-      action: walker.output,
-      metadata: {
-        timestamp: new Date(),
-        usage: walker.usage,
-      },
-    } satisfies WalkResponseBodyDTO;
+    const parsedResponse = WalkResponseBodySchema.safeParse(response);
+
+    if (!parsedResponse.success) {
+      throw new StatusError(500, {
+        status: 500,
+        message: "Invalid response from AI",
+        error: parsedResponse.error.message,
+      } satisfies ErrorResponseDTO);
+    }
+
+    return response;
   } catch (error) {
     throw new StatusError(500, {
       status: 500,
