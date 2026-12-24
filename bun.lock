@@ -165,6 +165,7 @@
       },
       "peerDependencies": {
         "typescript": "^7",
+        "walker-shared": "workspace:^",
       },
     },
     "packages/walker-dom": {

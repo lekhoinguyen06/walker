@@ -3,9 +3,9 @@ import { getUniqueActionsKeyFromMap, mapper } from "./map";
 import { $command, $message } from "./stores";
 import { wait } from "./utils";
 import { WalkerError } from "./error";
-import { postApiWalkerWalk } from "walker-client";
-import { createClient } from "walker-client/client";
 import { execute } from "./execute";
+import { createClient } from "./client/client";
+import { postApiWalkerWalk } from "./client";
 
 export async function walk(ctx: ContextType): Promise<void> {
   console.log("[Walker][Debug] Walk with context: ", ctx);
