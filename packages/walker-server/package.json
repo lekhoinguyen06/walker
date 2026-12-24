@@ -21,8 +21,7 @@
     "dev": "bunup --watch",
     "build": "bunup",
     "test": "vitest",
-    "gen-api": "bun run ./scripts/generate.ts",
-    "gen-doc": "bun exec typedoc --json typedoc.json src/index.ts && bash ./scripts/ship-doc.sh"
+    "gen-api": "bun run ./scripts/generate.ts"
   },
   "devDependencies": {
     "@hono/node-server": "^2.1.13",

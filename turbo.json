@@ -11,15 +11,6 @@
       "cache": false,
       "persistent": true
     },
-    "bake": {
-      "cache": false,
-      "persistent": true
-    },
-    "gen-doc": {
-      "dependsOn": ["^gen-doc"],
-      "inputs": ["$TURBO_DEFAULT$"],
-      "outputs": ["typedoc.json"]
-    },
     "gen-api": {
       "dependsOn": ["^gen-api"],
       "inputs": ["$TURBO_DEFAULT$"],
