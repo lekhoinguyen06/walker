@@ -4,6 +4,7 @@ import presetWind4 from "@unocss/preset-wind4";
 import presetAttributify from "@unocss/preset-attributify";
 import presetIcons from "@unocss/preset-icons";
 import presetTypography from "@unocss/preset-typography";
+import presetWebFonts from "@unocss/preset-web-fonts";
 import dts from "unplugin-dts/vite";
 
 export default defineConfig({
@@ -26,6 +27,16 @@ export default defineConfig({
         presetAttributify(),
         presetIcons(),
         presetTypography(),
+        presetWebFonts({
+          inlineImports: true,
+          providers: {
+            google: {
+              fonts: {
+                brand: "Bagel Fat One",
+              },
+            },
+          },
+        }),
       ],
     }),
   ],
