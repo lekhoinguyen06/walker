@@ -30,10 +30,10 @@ export class WalkerPanel extends LitElement {
         class="z-999999 flex flex-col fixed bottom-0 left-1/2 -translate-x-1/2 w-fit h-fit min-w-150 max-w-screen sm:max-w-150 max-h-screen p-2"
       >
         <div
-          class="bg-white border border-gray-200 shadow-sm rounded-[34px] p-2"
+          class="bg-white border border-gray-200 shadow-lg rounded-[34px] p-2"
         >
           <div
-            class="bg-white border border-gray-200 shadow-sm rounded-[26px] p-2"
+            class="bg-white border border-gray-200 shadow-lg rounded-[26px] p-2"
           >
             <textarea
               id="walker-panel-textarea"
