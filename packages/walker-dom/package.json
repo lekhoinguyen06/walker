@@ -1,0 +1,33 @@
+{
+  "name": "walker-dom",
+  "type": "module",
+  "version": "0.2.0",
+  "description": "Walker library for web environments.",
+  "license": "MIT",
+  "author": "Lê Khôi Nguyên",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch"
+  },
+  "devDependencies": {
+    "tsdown": "^0.23.1",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "walker-client": "workspace:^",
+    "walker-shared": "workspace:^"
+  },
+  "dependencies": {
+    "@nanostores/persistent": "^1.3.5",
+    "@nanostores/query": "^0.3.4",
+    "nanostores": "^1.5.5",
+    "zod": "^4.6.7"
+  }
+}

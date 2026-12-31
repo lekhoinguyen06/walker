@@ -32,7 +32,6 @@
     "walker-server": "workspace:^"
   },
   "peerDependencies": {
-    "typescript": "^7",
-    "walker-shared": "workspace:^"
+    "typescript": "^7"
   }
 }
