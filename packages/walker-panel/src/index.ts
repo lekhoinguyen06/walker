@@ -74,9 +74,8 @@ export class WalkerPanel extends LitElement {
       <div
         class="fixed bottom-0 left-1/2 -translate-x-1/2 z-999999"
         flex="~ col"
-        w="fit"
+        w="full"
         h="fit"
-        min-w="150"
         sm:max-w="150"
         max-w="screen"
         max-h="screen"

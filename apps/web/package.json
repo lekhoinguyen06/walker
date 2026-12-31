@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "astro build",
-    "dev": "astro dev",
+    "dev": "astro dev --host",
     "preview": "astro preview",
     "start": "astro dev",
     "types:check": "astro sync && tsc --noEmit",

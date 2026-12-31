@@ -16,25 +16,25 @@ import Panel from "@/components/playground/walker/panel.astro";
   description="Walk the web, walk the Earth. Let your backend interact with your frontend."
 >
   <div class="w-full h-screen flex flex-col items-center justify-center bg-white">
-    <div class="flex size-160 flex-wrap gap-8 p-8 bg-black">
-      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
-        <F1 class="h-16" />
+    <div class="flex w-160 aspect-square max-w-screen flex-wrap gap-8 p-8 bg-black">
+      <div class="flex flex-col items-center justify-center size-20 sm:size-40 bg-white shrink-0">
+        <F1 class="h-8 sm:h-16" />
       </div>
-      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
-        <F2 class="h-16" />
+      <div class="flex flex-col items-center justify-center size-20 sm:size-40 bg-white shrink-0">
+        <F2 class="h-8 sm:h-16" />
       </div>
-      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
-        <F3 class="h-16" />
+      <div class="flex flex-col items-center justify-center size-20 sm:size-40 bg-white shrink-0">
+        <F3 class="h-8 sm:h-16" />
       </div>
-      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
-        <F4 class="h-16" />
+      <div class="flex flex-col items-center justify-center size-20 sm:size-40 bg-white shrink-0">
+        <F4 class="h-8 sm:h-16" />
       </div>
-      <div class="flex flex-col items-center justify-center size-40 bg-white shrink-0">
-        <F5 class="h-16" />
+      <div class="flex flex-col items-center justify-center size-20 sm:size-40 bg-white shrink-0">
+        <F5 class="h-8 sm:h-16" />
       </div>
     </div>
     <div class="fixed top-0 flex w-full justify-center items-center">
-      <div class="flex items-center gap-4 overflow-x-scroll scroll-fade scrollbar-none bg-white">
+      <div class="flex items-center gap-4 p-4 overflow-x-scroll scroll-fade-x scrollbar-none bg-white">
         <a href={docsRoute + "/home"}>
           <Button
             client:load
