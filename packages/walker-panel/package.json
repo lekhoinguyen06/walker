@@ -17,6 +17,7 @@
     }
   },
   "dependencies": {
+    "@nanostores/lit": "^0.2.3",
     "lit": "^3.3.3",
     "nanostores": "^1.5.5"
   },

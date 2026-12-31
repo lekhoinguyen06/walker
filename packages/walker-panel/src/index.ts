@@ -1,7 +1,10 @@
 import { LitElement, css, html } from "lit";
-import { customElement } from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 import "./components/walker-button";
+import "./components/walker-router";
 import { unoHost } from "./styles/uno-host";
+import { StoreController } from "@nanostores/lit";
+import { $currentTab } from "./stores/tab.store";
 
 const fontHref =
   "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Cal+Sans&family=Cherry+Bomb+One&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap";
@@ -26,6 +29,15 @@ export class WalkerPanel extends LitElement {
     ensureFont();
   }
 
+  @property()
+  private currentTabController = new StoreController(this, $currentTab);
+
+  handleLeftButtonClick() {
+    this.currentTabController.value === "none"
+      ? $currentTab.set("menu")
+      : $currentTab.set("none");
+  }
+
   render() {
     return html`
       <div
@@ -40,6 +52,7 @@ export class WalkerPanel extends LitElement {
         p="2"
       >
         <div bg="white" border="~ gray-200" shadow="lg" rounded="[32px]" p="2">
+          <walker-router />
           <div
             bg="white"
             border="~ gray-200"
@@ -64,7 +77,9 @@ export class WalkerPanel extends LitElement {
               resize="none"
             ></textarea>
             <div w="full" flex gap="2" items="center" justify="between">
-              <walker-button> + </walker-button>
+              <walker-button @click=${this.handleLeftButtonClick}>
+                +
+              </walker-button>
               <div w="full"></div>
               <walker-button> W </walker-button>
             </div>
