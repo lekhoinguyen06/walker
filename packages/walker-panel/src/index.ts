@@ -27,29 +27,59 @@ export class WalkerPanel extends LitElement {
   render() {
     return html`
       <div
-        class="z-999999 flex flex-col fixed bottom-0 left-1/2 -translate-x-1/2 w-fit h-fit min-w-150 max-w-screen sm:max-w-150 max-h-screen p-2"
+        class="fixed bottom-0 left-1/2 -translate-x-1/2 z-999999"
+        flex="~ col"
+        w="fit"
+        h="fit"
+        min-w="150"
+        sm:max-w="150"
+        max-w="screen"
+        max-h="screen"
+        p="2"
       >
-        <div
-          class="bg-white border border-gray-200 shadow-lg rounded-[34px] p-2"
-        >
+        <div bg="white" border="~ gray-200" shadow="lg" rounded="[32px]" p="2">
           <div
-            class="bg-white border border-gray-200 shadow-lg rounded-[26px] p-2"
+            bg="white"
+            border="~ gray-200"
+            shadow="lg"
+            rounded="[24px]"
+            p="2"
           >
             <textarea
               id="walker-panel-textarea"
               placeholder="Let's take a walk"
               rows="1"
-              class="field-sizing-content min-h-9 max-h-18 w-full rounded-full py-1 px-2 scrollbar-thin outline-none focus:outline-none rounded-none resize-none"
+              field-sizing-content
+              min-h="8"
+              max-h="16"
+              w="full"
+              rounded="none"
+              py="1"
+              px="2"
+              scrollbar-thin
+              outline="none"
+              focus:outline="none"
+              resize="none"
             ></textarea>
-            <div class="w-full flex gap-2 items-center justify-between">
+            <div w="full" flex gap="2" items="center" justify="between">
               <button
-                class="font-brand size-9 shrink-0 bg-white hover:bg-gray-100 rounded-[18px]"
+                font="brand"
+                size="8"
+                shrink="0"
+                bg="white"
+                hover:bg="gray-100"
+                rounded="[18px]"
               >
                 +
               </button>
-              <div class="w-full"></div>
+              <div w="full"></div>
               <button
-                class="font-brand size-9 shrink-0 bg-white hover:bg-gray-100 rounded-[18px]"
+                font="brand"
+                size="8"
+                shrink="0"
+                bg="white"
+                hover:bg="gray-100"
+                rounded="[18px]"
               >
                 W
               </button>
