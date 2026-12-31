@@ -43,7 +43,8 @@
         "sharp": "^0.35.6",
         "takumi-js": "^2.22.1",
         "tw-animate-css": "^1.5.0",
-        "walker-panel": "workspace:*",
+        "walker-dom": "workspace:^",
+        "walker-panel": "workspace:^",
       },
       "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",
@@ -110,6 +111,9 @@
         "unocss": "^66.15.0",
         "unplugin-dts": "^1.1.2",
         "vite": "^8.4.5",
+      },
+      "peerDependencies": {
+        "walker-dom": "workspace:^",
       },
     },
     "packages/walker-react": {

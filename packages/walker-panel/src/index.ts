@@ -5,6 +5,7 @@ import "./components/walker-router";
 import { unoHost } from "./styles/uno-host";
 import { StoreController } from "@nanostores/lit";
 import { $currentTab } from "./stores/tab.store";
+import { $walk, click, input, none } from "walker-dom";
 
 const fontHref =
   "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Cal+Sans&family=Cherry+Bomb+One&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap";
@@ -32,10 +33,40 @@ export class WalkerPanel extends LitElement {
   @property()
   private currentTabController = new StoreController(this, $currentTab);
 
+  @property()
+  private walkController = new StoreController(this, $walk);
+
   handleLeftButtonClick() {
     $currentTab.set(
       this.currentTabController.value === "channel" ? "menu" : "channel",
     );
+  }
+
+  handleRightButtonClick() {
+    $walk.mutate({
+      baseUrl: "http://localhost:6767",
+      commands: [
+        {
+          _tag: "command",
+          description:
+            "There is nothing to do. Use this Command to communicate with the user.",
+          key: "none",
+          handler: none,
+        },
+        {
+          _tag: "command",
+          key: "click",
+          description: "Click on an Item",
+          handler: click,
+        },
+        {
+          _tag: "command",
+          key: "input",
+          description: "Input on an Item",
+          handler: input,
+        },
+      ],
+    });
   }
 
   render() {
@@ -89,7 +120,9 @@ export class WalkerPanel extends LitElement {
                 +
               </walker-button>
               <div w="full"></div>
-              <walker-button> W </walker-button>
+              <walker-button @click=${this.handleRightButtonClick}>
+                W
+              </walker-button>
             </div>
           </div>
         </div>

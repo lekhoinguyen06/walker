@@ -37,5 +37,8 @@
     "unocss": "^66.15.0",
     "unplugin-dts": "^1.1.2",
     "vite": "^8.4.5"
+  },
+  "peerDependencies": {
+    "walker-dom": "workspace:^"
   }
 }
