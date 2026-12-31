@@ -4,6 +4,7 @@ import { animate } from "motion";
 import { unoHost } from "../styles/uno-host";
 import { StoreController } from "@nanostores/lit";
 import { $currentTab } from "../stores/tab.store";
+import "./walker-menu";
 
 @customElement("walker-router")
 export class WalkerButton extends LitElement {
@@ -58,14 +59,7 @@ export class WalkerButton extends LitElement {
   }
 
   renderMenu() {
-    return html`
-      <div flex="~ col" gap="2">
-        <button text-left>Command</button>
-        <button text-left>Setting</button>
-        <button text-left>User Guide</button>
-        <button text-left>Development Tool</button>
-      </div>
-    `;
+    return html` <walker-menu></walker-menu>`;
   }
 
   renderChannel() {
