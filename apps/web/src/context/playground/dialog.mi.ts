@@ -1,16 +1,7 @@
 import { ctx } from "../banhmi";
 
-export const reactDialogKeys = [
-  "playground_react_dialog",
-  "playground_react_dialog-trigger",
-  "playground_react_dialog-name-field",
-  "playground_react_dialog-username-field",
-  "playground_react_dialog-submit-button",
-  "playground_react_dialog-cancel-button",
-] as const;
-
 export const reactDialog = ctx.bake({
-  key: "playground_react_dialog",
+  key: "walker-playground_react_dialog",
   ubiquitous: "Walker React Playground Dialog Demonstration",
   description: "This is a Shadcnui Dialog component.",
   clause: {
@@ -19,48 +10,49 @@ export const reactDialog = ctx.bake({
   },
 });
 
-ctx.bake({
-  key: "playground_react_dialog-trigger",
+export const reactDialogTrigger = ctx.bake({
+  key: "walker-playground_react_dialog-trigger",
   ubiquitous: "Walker React Playground Dialog Trigger",
-  description: 'Click to open the REF("playground_react_dialog").',
+  description: 'Click to open the REF("walker-playground_react_dialog").',
   declaration: {
     actions: ["click", "playgroud-dialog"],
   },
 });
 
-ctx.bake({
-  key: "playground_react_dialog-name-field",
+export const reactDialogNameField = ctx.bake({
+  key: "walker-playground_react_dialog-name-field",
   ubiquitous: "Walker React Playground Dialog Name Field",
-  description: 'Enter your name in the REF("playground_react_dialog").',
+  description: 'Enter your name in the REF("walker-playground_react_dialog").',
   declaration: {
     actions: ["input"],
   },
 });
 
-ctx.bake({
-  key: "playground_react_dialog-username-field",
+export const reactDialogUsernameField = ctx.bake({
+  key: "walker-playground_react_dialog-username-field",
   ubiquitous: "Walker React Playground Dialog Username Field",
-  description: 'Enter your username in the REF("playground_react_dialog").',
+  description:
+    'Enter your username in the REF("walker-playground_react_dialog").',
   declaration: {
     actions: ["input"],
   },
 });
 
-ctx.bake({
-  key: "playground_react_dialog-submit-button",
+export const reactDialogSubmitButton = ctx.bake({
+  key: "walker-playground_react_dialog-submit-button",
   ubiquitous: "Walker React Playground Dialog Submit Button",
   description:
-    'Click to submit the form in the REF("playground_react_dialog").',
+    'Click to submit the form in the REF("walker-playground_react_dialog").',
   declaration: {
     actions: ["click"],
   },
 });
 
-ctx.bake({
-  key: "playground_react_dialog-cancel-button",
+export const reactDialogCancelButton = ctx.bake({
+  key: "walker-playground_react_dialog-cancel-button",
   ubiquitous: "Walker React Playground Dialog Cancel Button",
   description:
-    'Click to cancel the form in the REF("playground_react_dialog").',
+    'Click to cancel the form in the REF("walker-playground_react_dialog").',
   declaration: {
     actions: ["click"],
   },

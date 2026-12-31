@@ -1,5 +1,5 @@
 import { dough } from "banhmi";
-import { reactDialogKeys } from "./playground/dialog.mi";
+import { reactDialogKeys } from "./playground/keys";
 
 export const ctx = dough({
   name: "walker",
