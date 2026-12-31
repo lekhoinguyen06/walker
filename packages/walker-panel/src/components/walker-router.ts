@@ -1,23 +1,44 @@
 import { LitElement, css, html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, query } from "lit/decorators.js";
 import { unoHost } from "../styles/uno-host";
 import { StoreController } from "@nanostores/lit";
 import { $currentTab } from "../stores/tab.store";
+import { animate } from "motion";
 
 @customElement("walker-router")
 export class WalkerButton extends LitElement {
   @property()
   private currentTabController = new StoreController(this, $currentTab);
 
+  @query("#frame")
+  private frame!: HTMLDivElement;
+
+  @query("#content")
+  private content!: HTMLDivElement;
+
+  private resizeObserver = new ResizeObserver(([entry]) => {
+    animate(
+      this.frame,
+      { height: `${entry.borderBoxSize[0].blockSize}px` },
+      { type: "spring", duration: 0.3, bounce: 0 },
+    );
+  });
+
+  firstUpdated() {
+    this.resizeObserver.observe(this.content);
+  }
+
   render() {
     return html`
-      <div flex="~ col" p="2">
-        ${
-          this.currentTabController.value === "channel"
-            ? this.renderChannel()
-            : this.renderMenu()
-        }
-        <slot />
+      <div id="frame" overflow="hidden">
+        <div id="content" flex="~ col" p="2">
+          ${
+            this.currentTabController.value === "channel"
+              ? this.renderChannel()
+              : this.renderMenu()
+          }
+          <slot />
+        </div>
       </div>
     `;
   }
