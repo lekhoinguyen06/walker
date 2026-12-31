@@ -11,9 +11,32 @@ export class WalkerButton extends LitElement {
 
   render() {
     return html`
-      <div>
-        <span>${this.currentTabController.value}</span>
+      <div flex="~ col" p="2">
+        ${
+          this.currentTabController.value === "channel"
+            ? this.renderChannel()
+            : this.renderMenu()
+        }
         <slot />
+      </div>
+    `;
+  }
+
+  renderMenu() {
+    return html`
+      <div flex="~ col" gap="2">
+        <button text-left>Command</button>
+        <button text-left>Setting</button>
+        <button text-left>User Guide</button>
+        <button text-left>Development Tool</button>
+      </div>
+    `;
+  }
+
+  renderChannel() {
+    return html`
+      <div flex="~ col" gap="2">
+        <div>Good morning, from Walker.</div>
       </div>
     `;
   }

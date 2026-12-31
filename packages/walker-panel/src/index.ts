@@ -33,9 +33,9 @@ export class WalkerPanel extends LitElement {
   private currentTabController = new StoreController(this, $currentTab);
 
   handleLeftButtonClick() {
-    this.currentTabController.value === "none"
-      ? $currentTab.set("menu")
-      : $currentTab.set("none");
+    $currentTab.set(
+      this.currentTabController.value === "channel" ? "menu" : "channel",
+    );
   }
 
   render() {
@@ -51,8 +51,16 @@ export class WalkerPanel extends LitElement {
         max-h="screen"
         p="2"
       >
-        <div bg="white" border="~ gray-200" shadow="lg" rounded="[32px]" p="2">
-          <walker-router />
+        <div
+          flex="~ col"
+          bg="white"
+          border="~ gray-200"
+          shadow="lg"
+          rounded="[32px]"
+          p="2"
+          gap="2"
+        >
+          <walker-router></walker-router>
           <div
             bg="white"
             border="~ gray-200"
