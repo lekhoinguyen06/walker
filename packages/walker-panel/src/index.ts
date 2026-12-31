@@ -1,5 +1,7 @@
 import { LitElement, css, html } from "lit";
 import { customElement } from "lit/decorators.js";
+import "./components/walker-button";
+import { unoHost } from "./styles/uno-host";
 
 const fontHref =
   "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Cal+Sans&family=Cherry+Bomb+One&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap";
@@ -62,27 +64,9 @@ export class WalkerPanel extends LitElement {
               resize="none"
             ></textarea>
             <div w="full" flex gap="2" items="center" justify="between">
-              <button
-                font="brand"
-                size="8"
-                shrink="0"
-                bg="white"
-                hover:bg="gray-100"
-                rounded="[18px]"
-              >
-                +
-              </button>
+              <walker-button> + </walker-button>
               <div w="full"></div>
-              <button
-                font="brand"
-                size="8"
-                shrink="0"
-                bg="white"
-                hover:bg="gray-100"
-                rounded="[18px]"
-              >
-                W
-              </button>
+              <walker-button> W </walker-button>
             </div>
           </div>
         </div>
@@ -90,24 +74,16 @@ export class WalkerPanel extends LitElement {
     `;
   }
 
-  static styles = css`
-    :host {
-      display: block;
-      --un-bg-opacity: 100%;
-      --un-border-opacity: 100%;
-      --un-shadow: 0 0 #0000;
-      --un-shadow-color: initial;
-      --un-inset-shadow: 0 0 #0000;
-      --un-inset-ring-shadow: 0 0 #0000;
-      --un-ring-offset-shadow: 0 0 #0000;
-      --un-ring-shadow: 0 0 #0000;
-      --un-translate-x: 0;
-      --un-translate-y: 0;
-      --un-translate-z: 0;
-      color: black;
-    }
-    @unocss-placeholder;
-  `;
+  static styles = [
+    unoHost,
+    css`
+      :host {
+        display: block;
+        color: black;
+      }
+      @unocss-placeholder;
+    `,
+  ];
 }
 
 declare global {
