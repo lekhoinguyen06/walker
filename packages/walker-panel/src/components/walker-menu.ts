@@ -26,13 +26,10 @@ export class WalkerButton extends LitElement {
         return this.renderDevToolPath();
       default:
         return html`<button
-          flex
-          items-center
-          gap="2"
+          text-left
           @click=${() => this.handleMenuItemClick("/")}
         >
-          <span font-brand><</span>
-          <span>Return</span>
+          Not implemented yet. Click to go back to back to menu.
         </button>`;
     }
   }

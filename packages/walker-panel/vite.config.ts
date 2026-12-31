@@ -32,6 +32,7 @@ export default defineConfig({
           providers: {
             google: {
               fonts: {
+                sans: "Intel One Mono",
                 brand: "Bagel Fat One",
               },
             },
