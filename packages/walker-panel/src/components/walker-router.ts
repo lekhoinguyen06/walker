@@ -4,6 +4,7 @@ import { animate } from "motion";
 import { unoHost } from "../styles/uno-host";
 import { StoreController } from "@nanostores/lit";
 import { $currentTab } from "../stores/tab.store";
+import { $action, $message, pushAction, queryItems } from "walker-dom";
 import "./walker-menu";
 
 @customElement("walker-router")
@@ -61,7 +62,11 @@ export class WalkerButton extends LitElement {
       case "/menu":
         return this.renderMenu();
       case "/dev-tool/manual-input":
-        return this.renderManualInput();
+        return this.renderDevToolManualInput();
+      case "dev-tool/message":
+        return this.renderDevToolMessage();
+      case "dev-tool/item":
+        return this.renderDevToolItem();
       default:
         return html`<div>Unknown tab: ${this.currentTabController.value}</div>`;
     }
@@ -79,15 +84,14 @@ export class WalkerButton extends LitElement {
     `;
   }
 
-  renderManualInput() {
+  renderDevToolManualInput() {
     return html`
       <textarea
         id="walker-panel-manual-input-textarea"
         placeholder="Input raw Action JSON"
         rows="1"
         field-sizing-content
-        min-h="8"
-        max-h="16"
+        h="16"
         w="full"
         rounded="none"
         py="1"
@@ -96,8 +100,47 @@ export class WalkerButton extends LitElement {
         outline="none"
         focus:outline="none"
         resize="none"
+        @keydown=${(e: KeyboardEvent) => {
+          if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+          e.preventDefault();
+
+          const textarea = e.target as HTMLTextAreaElement;
+          const value = textarea.value.trim();
+          if (!value) return;
+
+          try {
+            pushAction(JSON.parse(value));
+            textarea.value = "";
+          } catch (error) {
+            console.error("Invalid JSON input:", error);
+          }
+        }}
       ></textarea>
     `;
+  }
+
+  renderDevToolMessage() {
+    return $message.get().map((message) => {
+      return html`
+        <div flex="~ col" gap="2">
+          <div>${message.source}</div>
+          <div>${message.content}</div>
+        </div>
+      `;
+    });
+  }
+
+  renderDevToolItem() {
+    return queryItems().map((item) => {
+      return html`
+        <div w-full overflow-x-auto scrollbar-none>
+          <div flex w-max gap="4">
+            <div font-semibold shrink-0 whitespace-nowrap>${item.id}</div>
+            <div shrink-0 whitespace-nowrap>${item.description}</div>
+          </div>
+        </div>
+      `;
+    });
   }
 
   static styles = [

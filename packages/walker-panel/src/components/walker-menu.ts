@@ -76,6 +76,20 @@ export class WalkerButton extends LitElement {
       >
         Manual Input
       </button>
+      <button
+        text-left
+        font-semibold
+        @click=${() => $currentTab.set("dev-tool/message")}
+      >
+        Message
+      </button>
+      <button
+        text-left
+        font-semibold
+        @click=${() => $currentTab.set("dev-tool/item")}
+      >
+        Item
+      </button>
     `;
   }
 
