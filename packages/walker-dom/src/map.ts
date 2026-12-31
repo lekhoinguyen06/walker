@@ -6,13 +6,13 @@ export function queryItems(): ItemType[] {
     id: el.id,
     description: el.getAttribute("data-description") ?? undefined,
     state: el.getAttribute("data-state") ?? undefined,
-    flows: (() => {
-      const flowsAttr = el.getAttribute("data-flows");
-      if (!flowsAttr) return [];
+    commands: (() => {
+      const commandKeys = el.getAttribute("data-commands");
+      if (!commandKeys) return [];
       try {
-        return z.array(z.string()).parse(JSON.parse(flowsAttr));
+        return z.array(z.string()).parse(JSON.parse(commandKeys));
       } catch (error) {
-        console.error("Error parsing data-flows attribute:", error);
+        console.error("Error parsing data-commands attribute:", error);
         return [];
       }
     })(),
