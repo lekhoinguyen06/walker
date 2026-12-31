@@ -1,7 +1,7 @@
-import { type MapType } from "walker-shared";
+import { type ItemType } from "walker-shared";
 import z from "zod";
 
-export function mapper(): MapType {
+export function queryItems(): ItemType[] {
   return Array.from(document.querySelectorAll('[id^="walker-"]')).map((el) => ({
     id: el.id,
     description: el.getAttribute("data-description") ?? undefined,
@@ -19,12 +19,12 @@ export function mapper(): MapType {
   }));
 }
 
-export function getUniqueActionsKeyFromMap(map: MapType): Set<string> {
-  const uniqueActionKeys: Set<string> = new Set(["none"]);
-  for (const item of map) {
-    for (const actionKey of item.flows ?? []) {
-      uniqueActionKeys.add(actionKey);
+export function getUniqueCommandKeysfromItems(items: ItemType[]): Set<string> {
+  const uniqueCommandKeys: Set<string> = new Set(["none"]);
+  for (const item of items) {
+    for (const commandKey of item.commands ?? []) {
+      uniqueCommandKeys.add(commandKey);
     }
   }
-  return uniqueActionKeys;
+  return uniqueCommandKeys;
 }

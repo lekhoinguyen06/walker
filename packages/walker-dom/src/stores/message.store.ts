@@ -6,11 +6,11 @@ export const $message = persistentJSON<MessageType[]>(
   [],
 );
 
-export function clear() {
+export function clearMessage() {
   $message.set([]);
 }
 
-export function record({
+export function pushMessage({
   message,
   ctx,
 }: {

@@ -5,9 +5,7 @@ import {
   type WalkRequestBodyDTO,
   type WalkResponseBodyDTO,
 } from "./walk.dto";
-import { ActionSchema } from "walker-shared";
 import type { ErrorResponseDTO } from "../../shared/dtos/res.dto";
-import { walker_skill_all$4535 } from "walker-skill";
 import type { AI } from "../../shared/types/ai.type";
 
 type WalkRequestType = {

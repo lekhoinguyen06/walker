@@ -1,20 +1,20 @@
 import z from "zod";
 import {
-  MapSchema,
+  ItemSchema,
   ActionSchema,
   MessageSchema,
   CommandSchema,
 } from "walker-shared";
 
 export const WalkRequestBodySchema = z.object({
-  actions: z.array(ActionSchema),
+  commands: z.array(CommandSchema),
   channel: z.array(MessageSchema),
-  map: MapSchema,
+  map: z.array(ItemSchema),
   skills: z.array(z.string()),
 });
 
 export const WalkResponseBodySchema = z.object({
-  command: CommandSchema,
+  action: ActionSchema,
 });
 
 export type WalkRequestBodyDTO = z.infer<typeof WalkRequestBodySchema>;

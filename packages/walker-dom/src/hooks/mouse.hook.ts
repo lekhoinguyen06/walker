@@ -6,7 +6,10 @@ export async function mouse(
   action: ActionType,
   ctx: ContextType,
 ): Promise<string | void> {
-  console.log("[W][D]: Mouse Hook: ", action.itemId);
+  console.log(
+    "[Walker][Debug]: The mouse Hook receives Action's Item id: ",
+    action.itemId,
+  );
   const itemId =
     action.itemId === "" ? "walker-mouse-container" : action.itemId;
 
@@ -21,11 +24,6 @@ export async function mouse(
     throw new WalkerError({
       retry: true,
       message: WALKER_MISTAKE_MSG,
-      log: `Mouse hook failed: No DOM element found for action.itemId: ${itemId}`,
     });
   }
 }
-
-export const mouseHook: HookType = {
-  handler: mouse,
-};

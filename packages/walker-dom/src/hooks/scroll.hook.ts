@@ -5,7 +5,11 @@ export async function scroll(
   action: ActionType,
   ctx: ContextType,
 ): Promise<string | void> {
-  console.log("[W][D]: Scroll Hook: ", action.itemId);
+  console.log(
+    "[Walker][Debug]: The scroll Hook receives Action's Item id: ",
+    action.itemId,
+  );
+
   if (action.itemId === "") {
     return;
   }
@@ -66,11 +70,6 @@ export async function scroll(
     throw new WalkerError({
       retry: true,
       message: WALKER_MISTAKE_MSG,
-      log: `Scroll hook failed: No DOM element found for action.itemId: ${action.itemId}`,
     });
   }
 }
-
-export const scrollHook: HookType = {
-  handler: scroll,
-};

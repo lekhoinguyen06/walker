@@ -1,6 +1,6 @@
 import type { ContextType } from "walker-shared";
-import { getUniqueActionsKeyFromMap, mapper } from "./map";
-import { $command, $message } from "./stores";
+import { getUniqueCommandKeysfromItems, queryItems } from "./map";
+import { $action, $message } from "./stores";
 import { wait } from "./utils";
 import { WalkerError } from "./error";
 import { execute } from "./execute";
@@ -8,16 +8,16 @@ import { createClient } from "walker-client/client";
 import { postApiWalkerWalk } from "walker-client";
 
 export async function walk(ctx: ContextType): Promise<void> {
-  console.log("[Walker][Debug] Walk with context: ", ctx);
+  console.log("[Walker][Debug] Walk with Context: ", ctx);
 
-  const map = mapper();
-  const actionsKey = getUniqueActionsKeyFromMap(map);
+  const map = queryItems();
+  const commandKeys = getUniqueCommandKeysfromItems(map);
 
   // Request
-  let commandsQueue = $command.get();
+  let actionsQueue = $action.get();
 
   try {
-    if (commandsQueue.length === 0) {
+    if (actionsQueue.length === 0) {
       if (!ctx.baseUrl) {
         throw new WalkerError({
           message: "Walker baseUrl is not set.",
@@ -26,7 +26,7 @@ export async function walk(ctx: ContextType): Promise<void> {
       }
 
       console.log(
-        `[Walker][Deug] Requesting action from server at ${ctx.baseUrl}`,
+        `[Walker][Debug] Requesting action from server at ${ctx.baseUrl}`,
       );
 
       const client = createClient({
@@ -36,7 +36,9 @@ export async function walk(ctx: ContextType): Promise<void> {
       const result = await postApiWalkerWalk({
         client,
         body: {
-          actions: ctx.actions.filter((action) => actionsKey.has(action.key)),
+          commands: ctx.commands.filter((command) =>
+            commandKeys.has(command.key),
+          ),
           channel: $message.get(),
           map,
           skills: [],
@@ -51,36 +53,36 @@ export async function walk(ctx: ContextType): Promise<void> {
         });
       }
 
-      if (!result.data?.command) {
+      if (!result.data?.action) {
         throw new WalkerError({
           retry: true,
-          message: "No command received from server.",
+          message: "No Action received from server.",
           detail: "Server response: " + JSON.stringify(result.data),
         });
       }
 
       console.log(
-        "[Walker][Debug] Received command from server: ",
-        result.data.command,
+        "[Walker][Debug] Receive Action from server: ",
+        result.data.action,
       );
 
       await execute({
-        command: result.data.command,
+        action: result.data.action,
         ctx,
       });
     } else {
-      let nextCommand = commandsQueue.shift();
-      $command.set(commandsQueue);
+      let nextAction = actionsQueue.shift();
+      $action.set(actionsQueue);
 
-      if (!nextCommand) {
+      if (!nextAction) {
         throw new WalkerError({
-          message: "No command found in the queue.",
+          message: "No Action found in queue.",
           retry: false,
         });
       }
 
       await execute({
-        command: nextCommand,
+        action: nextAction,
         ctx,
       });
     }
@@ -92,9 +94,9 @@ export async function walk(ctx: ContextType): Promise<void> {
 
       maxRetryCount > 0 &&
         (await execute({
-          command: {
-            _tag: "command",
-            actionKey: "error",
+          action: {
+            _tag: "action",
+            commandKey: "error",
             message:
               error.message +
               (error.retry

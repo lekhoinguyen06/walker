@@ -2,13 +2,13 @@ import type { CommandType } from "./command";
 import type { ActionType } from "./action";
 
 export interface HookType {
-  handler?: (action: CommandType, ctx: ContextType) => Promise<string | void>;
+  handler?: (action: ActionType, ctx: ContextType) => Promise<string | void>;
 }
 
-export interface CommandWithHooksAndHandlerType extends ActionType {
+export interface CommandWithHooksAndHandlerType extends CommandType {
   beforeHooks?: HookType[];
   handler?: (
-    action: CommandType,
+    action: ActionType,
     context: ContextType,
   ) => Promise<string | void>;
   afterHooks?: HookType[];
@@ -16,7 +16,7 @@ export interface CommandWithHooksAndHandlerType extends ActionType {
 
 export interface ContextType {
   baseUrl: string;
-  actions: CommandWithHooksAndHandlerType[];
+  commands: CommandWithHooksAndHandlerType[];
   globalHooks?: {
     beforeHooks?: HookType[];
     afterHooks?: HookType[];

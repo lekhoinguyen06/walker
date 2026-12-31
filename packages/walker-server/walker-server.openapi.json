@@ -44,14 +44,14 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "actions": {
+                  "commands": {
                     "type": "array",
                     "items": {
                       "type": "object",
                       "properties": {
                         "_tag": {
                           "type": "string",
-                          "const": "action"
+                          "const": "command"
                         },
                         "key": {
                           "type": "string"
@@ -89,30 +89,17 @@
                                   "type": "string",
                                   "const": "command"
                                 },
-                                "itemId": {
+                                "key": {
                                   "type": "string"
                                 },
-                                "actionKey": {
+                                "description": {
                                   "type": "string"
                                 },
-                                "message": {
+                                "schema": {
                                   "type": "string"
-                                },
-                                "body": {
-                                  "type": "object",
-                                  "propertyNames": {
-                                    "type": "string"
-                                  },
-                                  "additionalProperties": {}
                                 }
                               },
-                              "required": [
-                                "_tag",
-                                "itemId",
-                                "actionKey",
-                                "message",
-                                "body"
-                              ],
+                              "required": ["_tag", "key"],
                               "additionalProperties": {}
                             },
                             {
@@ -148,7 +135,7 @@
                         "state": {
                           "type": "string"
                         },
-                        "flows": {
+                        "commands": {
                           "type": "array",
                           "items": {
                             "type": "string"
@@ -165,7 +152,7 @@
                     }
                   }
                 },
-                "required": ["actions", "channel", "map", "skills"]
+                "required": ["commands", "channel", "map", "skills"]
               }
             }
           }
@@ -187,17 +174,17 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "command": {
+                    "action": {
                       "type": "object",
                       "properties": {
                         "_tag": {
                           "type": "string",
-                          "const": "command"
+                          "const": "action"
                         },
                         "itemId": {
                           "type": "string"
                         },
-                        "actionKey": {
+                        "commandKey": {
                           "type": "string"
                         },
                         "message": {
@@ -214,14 +201,14 @@
                       "required": [
                         "_tag",
                         "itemId",
-                        "actionKey",
+                        "commandKey",
                         "message",
                         "body"
                       ],
                       "additionalProperties": {}
                     }
                   },
-                  "required": ["command"],
+                  "required": ["action"],
                   "additionalProperties": false
                 }
               }

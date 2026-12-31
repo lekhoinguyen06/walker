@@ -26,8 +26,8 @@ export type GetApiWalkerHealthResponse =
 
 export type PostApiWalkerWalkData = {
   body?: {
-    actions: Array<{
-      _tag: "action";
+    commands: Array<{
+      _tag: "command";
       key: string;
       description?: string;
       schema?: string;
@@ -39,12 +39,9 @@ export type PostApiWalkerWalkData = {
       content:
         | {
             _tag: "command";
-            itemId: string;
-            actionKey: string;
-            message: string;
-            body: {
-              [key: string]: unknown;
-            };
+            key: string;
+            description?: string;
+            schema?: string;
             [key: string]: unknown;
           }
         | string;
@@ -56,7 +53,7 @@ export type PostApiWalkerWalkData = {
       id: string;
       description?: string;
       state?: string;
-      flows?: Array<string>;
+      commands?: Array<string>;
     }>;
     skills: Array<string>;
   };
@@ -70,10 +67,10 @@ export type PostApiWalkerWalkResponses = {
    * 200 OK
    */
   200: {
-    command: {
-      _tag: "command";
+    action: {
+      _tag: "action";
       itemId: string;
-      actionKey: string;
+      commandKey: string;
       message: string;
       body: {
         [key: string]: unknown;
