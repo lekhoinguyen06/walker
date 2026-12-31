@@ -3,10 +3,15 @@ import z from "zod";
 export const ActionSchema = z
   .object({
     _tag: z.literal("action"),
-    key: z.string(),
-    description: z.string().optional(),
-    schema: z.string().optional(),
+    itemId: z.string(),
+    commandKey: z.string(),
+    message: z.string(),
+    body: z.record(z.string(), z.unknown()),
   })
   .loose();
 
-export type ActionType = z.infer<typeof ActionSchema>;
+export type ActionType<
+  T extends Record<string, unknown> = Record<string, unknown>,
+> = z.infer<typeof ActionSchema> & {
+  body: T;
+};

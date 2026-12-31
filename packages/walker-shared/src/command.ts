@@ -3,15 +3,10 @@ import z from "zod";
 export const CommandSchema = z
   .object({
     _tag: z.literal("command"),
-    itemId: z.string(),
-    actionKey: z.string(),
-    message: z.string(),
-    body: z.record(z.string(), z.unknown()),
+    key: z.string(),
+    description: z.string().optional(),
+    schema: z.string().optional(),
   })
   .loose();
 
-export type CommandType<
-  T extends Record<string, unknown> = Record<string, unknown>,
-> = z.infer<typeof CommandSchema> & {
-  body: T;
-};
+export type CommandType = z.infer<typeof CommandSchema>;

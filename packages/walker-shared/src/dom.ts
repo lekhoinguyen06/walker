@@ -5,7 +5,7 @@ export interface HookType {
   handler?: (action: CommandType, ctx: ContextType) => Promise<string | void>;
 }
 
-export interface ActionWithHooksAndHandlerType extends ActionType {
+export interface CommandWithHooksAndHandlerType extends ActionType {
   beforeHooks?: HookType[];
   handler?: (
     action: CommandType,
@@ -16,7 +16,7 @@ export interface ActionWithHooksAndHandlerType extends ActionType {
 
 export interface ContextType {
   baseUrl: string;
-  actions: ActionWithHooksAndHandlerType[];
+  actions: CommandWithHooksAndHandlerType[];
   globalHooks?: {
     beforeHooks?: HookType[];
     afterHooks?: HookType[];
