@@ -47,15 +47,24 @@ export class WalkerButton extends LitElement {
     return html`
       <div id="frame" overflow="hidden">
         <div id="content" flex="~ col" p="2">
-          ${
-            this.currentTabController.value === "channel"
-              ? this.renderChannel()
-              : this.renderMenu()
-          }
+          ${this.renderTab()}
           <slot />
         </div>
       </div>
     `;
+  }
+
+  renderTab() {
+    switch (this.currentTabController.value) {
+      case "/channel":
+        return this.renderChannel();
+      case "/menu":
+        return this.renderMenu();
+      case "/dev-tool/manual-input":
+        return this.renderManualInput();
+      default:
+        return html`<div>Unknown tab: ${this.currentTabController.value}</div>`;
+    }
   }
 
   renderMenu() {
@@ -67,6 +76,27 @@ export class WalkerButton extends LitElement {
       <div flex="~ col" gap="2">
         <div>Good morning, from Walker.</div>
       </div>
+    `;
+  }
+
+  renderManualInput() {
+    return html`
+      <textarea
+        id="walker-panel-manual-input-textarea"
+        placeholder="Input raw Action JSON"
+        rows="1"
+        field-sizing-content
+        min-h="8"
+        max-h="16"
+        w="full"
+        rounded="none"
+        py="1"
+        px="2"
+        scrollbar-thin
+        outline="none"
+        focus:outline="none"
+        resize="none"
+      ></textarea>
     `;
   }
 

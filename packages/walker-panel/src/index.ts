@@ -38,7 +38,7 @@ export class WalkerPanel extends LitElement {
 
   handleLeftButtonClick() {
     $currentTab.set(
-      this.currentTabController.value === "channel" ? "menu" : "channel",
+      this.currentTabController.value === "/channel" ? "/menu" : "/channel",
     );
   }
 
