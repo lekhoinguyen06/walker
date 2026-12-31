@@ -8,13 +8,13 @@ export class WalkerButton extends LitElement {
     return html`
       <button
         font="brand"
-        size="9"
+        size="8"
         shrink="0"
         bg="white"
         hover:bg="gray-100"
-        rounded="[18px]"
+        rounded="[16px]"
       >
-        <slot></slot>
+        <slot />
       </button>
     `;
   }

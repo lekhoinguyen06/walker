@@ -71,9 +71,10 @@
     },
     "packages/walker-panel": {
       "name": "walker-panel",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "lit": "^3.3.3",
+        "nanostores": "^1.5.5",
       },
       "devDependencies": {
         "@iconify-json/lucide": "^1.2.169",
