@@ -3,14 +3,16 @@ import { customElement, property, query } from "lit/decorators.js";
 import { animate } from "motion";
 import { unoHost } from "../styles/uno-host";
 import { StoreController } from "@nanostores/lit";
-import { $currentTab } from "../stores/tab.store";
-import { $action, $message, pushAction, queryItems } from "walker-dom";
-import "./walker-menu";
+import { $currentRoute, type Routes } from "../stores/router.store";
+import "./walker-nav-list";
+import "./walker-manual-input";
+import "./walker-dev-items";
+import "./walker-dev-messages";
 
 @customElement("walker-router")
 export class WalkerButton extends LitElement {
   @property()
-  private currentTabController = new StoreController(this, $currentTab);
+  private currentRouteController = new StoreController(this, $currentRoute);
 
   @query("#frame")
   private frame!: HTMLDivElement;
@@ -18,7 +20,7 @@ export class WalkerButton extends LitElement {
   @query("#content")
   private content!: HTMLDivElement;
 
-  private prevTab = $currentTab.get();
+  private prevRoute = $currentRoute.get();
 
   private resizeObserver = new ResizeObserver(([entry]) => {
     animate(
@@ -33,9 +35,9 @@ export class WalkerButton extends LitElement {
   }
 
   updated() {
-    const tab = this.currentTabController.value;
-    if (tab === this.prevTab) return;
-    this.prevTab = tab;
+    const route = this.currentRouteController.value;
+    if (route === this.prevRoute) return;
+    this.prevRoute = route;
 
     animate(
       this.content,
@@ -48,99 +50,51 @@ export class WalkerButton extends LitElement {
     return html`
       <div id="frame" overflow="hidden">
         <div id="content" flex="~ col" p="2">
-          ${this.renderTab()}
+          ${this.renderRoute()}
           <slot />
         </div>
       </div>
     `;
   }
 
-  renderTab() {
-    switch (this.currentTabController.value) {
+  renderRoute() {
+    switch (this.currentRouteController.value) {
+      case "/404":
+        return html`<div>404. Route does not exist.</div>`;
       case "/channel":
-        return this.renderChannel();
+        return html`<div>Good morning, from Walker.</div>`;
       case "/menu":
-        return this.renderMenu();
-      case "/dev-tool/manual-input":
-        return this.renderDevToolManualInput();
-      case "dev-tool/message":
-        return this.renderDevToolMessage();
-      case "dev-tool/item":
-        return this.renderDevToolItem();
-      default:
-        return html`<div>Unknown tab: ${this.currentTabController.value}</div>`;
-    }
-  }
-
-  renderMenu() {
-    return html` <walker-menu></walker-menu>`;
-  }
-
-  renderChannel() {
-    return html`
-      <div flex="~ col" gap="2">
-        <div>Good morning, from Walker.</div>
-      </div>
-    `;
-  }
-
-  renderDevToolManualInput() {
-    return html`
-      <textarea
-        id="walker-panel-manual-input-textarea"
-        placeholder="Input raw Action JSON"
-        rows="1"
-        field-sizing-content
-        h="16"
-        w="full"
-        rounded="none"
-        py="1"
-        px="2"
-        scrollbar-thin
-        outline="none"
-        focus:outline="none"
-        resize="none"
-        @keydown=${(e: KeyboardEvent) => {
-          if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
-          e.preventDefault();
-
-          const textarea = e.target as HTMLTextAreaElement;
-          const value = textarea.value.trim();
-          if (!value) return;
-
-          try {
-            pushAction(JSON.parse(value));
-            textarea.value = "";
-          } catch (error) {
-            console.error("Invalid JSON input:", error);
+        return html`
+          <walker-nav-list
+            .items=${
+              [
+                { label: "Command", to: "/404" },
+                { label: "Setting", to: "/404" },
+                { label: "User Guide", to: "/404" },
+                { label: "Development Tool", to: "/dev-tool" },
+              ] as { label: string; to: Routes }[]
+            }
+          />
+        `;
+      case "/dev-tool":
+        return html` <walker-nav-list
+          .items=${
+            [
+              { label: "Manual Input", to: "/dev-tool/manual-input" },
+              { label: "Message", to: "/dev-tool/message" },
+              { label: "Item", to: "/dev-tool/item" },
+            ] as { label: string; to: Routes }[]
           }
-        }}
-      ></textarea>
-    `;
-  }
-
-  renderDevToolMessage() {
-    return $message.get().map((message) => {
-      return html`
-        <div flex="~ col" gap="2">
-          <div>${message.source}</div>
-          <div>${message.content}</div>
-        </div>
-      `;
-    });
-  }
-
-  renderDevToolItem() {
-    return queryItems().map((item) => {
-      return html`
-        <div w-full overflow-x-auto scrollbar-none>
-          <div flex w-max gap="4">
-            <div font-semibold shrink-0 whitespace-nowrap>${item.id}</div>
-            <div shrink-0 whitespace-nowrap>${item.description}</div>
-          </div>
-        </div>
-      `;
-    });
+        />`;
+      case "/dev-tool/manual-input":
+        return html`<walker-manual-input />`;
+      case "/dev-tool/message":
+        return html`<walker-dev-messages />`;
+      case "/dev-tool/item":
+        return html`<walker-dev-items />`;
+      default:
+        return html`<div>404. Route does not exist.</div>`;
+    }
   }
 
   static styles = [

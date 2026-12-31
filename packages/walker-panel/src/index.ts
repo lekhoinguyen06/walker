@@ -4,7 +4,7 @@ import "./components/walker-button";
 import "./components/walker-router";
 import { unoHost } from "./styles/uno-host";
 import { StoreController } from "@nanostores/lit";
-import { $currentTab } from "./stores/tab.store";
+import { $currentRoute } from "./stores/router.store";
 import { $walk, click, input, none } from "walker-dom";
 
 const fontHref =
@@ -31,14 +31,14 @@ export class WalkerPanel extends LitElement {
   }
 
   @property()
-  private currentTabController = new StoreController(this, $currentTab);
+  private currentRouteController = new StoreController(this, $currentRoute);
 
   @property()
   private walkController = new StoreController(this, $walk);
 
   handleLeftButtonClick() {
-    $currentTab.set(
-      this.currentTabController.value === "/channel" ? "/menu" : "/channel",
+    $currentRoute.set(
+      this.currentRouteController.value === "/channel" ? "/menu" : "/channel",
     );
   }
 
